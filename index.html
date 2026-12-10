@@ -164,9 +164,9 @@ footer div{max-width:980px;margin:auto}
 @media(max-width:900px){.guide,.highlights{grid-template-columns:minmax(0,1fr)}.split,.combo{grid-template-columns:minmax(0,1fr)}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:734px){.phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * max(22px,5vw));padding:36px max(22px,5vw) 8px}.phones>div{flex:0 0 72%;scroll-snap-align:center}.lift{transform:none}.ba,.bento,.duo,.groups ul{grid-template-columns:minmax(0,1fr)}.bento .big{grid-row:auto}.nav a{display:none}.nav a.cta{display:inline}}
 @media(max-width:600px){.rules{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th{display:none}tbody tr{display:grid;gap:4px;padding:14px 0}tbody tr+tr{border-top:1px solid var(--rule)}td{padding:0;border:0!important;white-space:normal!important}}
-.jelly{transform:perspective(1100px) translate3d(0,calc(var(--fy,0px) + var(--jy,0px)),0) rotateX(var(--fr,0deg)) skewY(var(--jk,0deg)) scale(var(--fx,1),calc(var(--fs,1) * var(--js,1)));opacity:var(--fo,1);transform-origin:center center;will-change:transform,opacity}
-.lift .jelly{transform:perspective(1100px) translate3d(0,calc(var(--fy,0px) + var(--jy,0px)),0) rotateX(var(--fr,0deg)) skewY(var(--jk,0deg)) scale(var(--fx,1),calc(var(--fs,1) * var(--js,1)))}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seg{animation:none}.jelly{transform:none!important;opacity:1!important}}
+.reveal{opacity:0;transform:translate3d(0,26px,0) scale(.985);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms);will-change:transform,opacity}
+.reveal.vis{opacity:1;transform:none;will-change:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seg{animation:none}.reveal{transform:none!important;opacity:1!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -519,105 +519,29 @@ footer div{max-width:980px;margin:auto}
       el.appendChild(s);
     });
   }
-  // Formação progressiva ligada ao scroll (Apple-style scrubbing) + mola lenta de gelatina
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const sel='.band:not(:first-of-type) h2,.band:not(:first-of-type) .lede,.browser,.phone,.bento>div,.rules>div,.groups li,.highlights>div,.guide section,.ba figure,.figs>div,tbody tr';
-    const alvos=[...document.querySelectorAll(sel)].map(el=>{
-      el.classList.add('jelly');
+  // Entrada fluida e suave no scroll (sem distorção em rolagem rápida e sem animar a lista #entregas)
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+    const sel='.band:not(:first-of-type):not(#entregas) h2,.band:not(:first-of-type):not(#entregas) .lede,.band:not(:first-of-type):not(#entregas) .browser,.band:not(:first-of-type):not(#entregas) .phone,.bento>div,.rules>div,.groups li,.highlights>div,.guide section,.ba figure,.figs>div';
+    const alvos=[...document.querySelectorAll(sel)];
+    const vh=window.innerHeight;
+    alvos.forEach(el=>{
+      const r=el.getBoundingClientRect();
+      if(r.top<vh*0.92) return;
       const irmaos=el.parentElement?[...el.parentElement.children]:[el];
       const idx=Math.max(0,irmaos.indexOf(el));
-      const noHero=!!el.closest('section.band:first-of-type');
-      // Itens do hero já nascem formados; o restante vai se montando conforme desce
-      const inicial=noHero?1:0;
-      return {el,stagger:Math.min(idx*0.045,0.22),cur:inicial,noHero};
+      el.style.setProperty('--d',Math.min(idx*65,220)+'ms');
+      el.classList.add('reveal');
     });
-
-    let ultimoY=window.scrollY, pos=0, vel=0, rodando=false;
-
-    const calcularAlvo=(item,vh)=>{
-      if(item.noHero) return 1;
-      if(window.scrollY + vh >= document.documentElement.scrollHeight - 60) return 1;
-      const r=item.el.getBoundingClientRect();
-      // Começa a se formar quando entra na base da tela e termina formado perto do terço inferior
-      const inicio=vh*(0.98 - item.stagger);
-      const fim=vh*(0.56 - item.stagger);
-      const bruto=(inicio - r.top)/(inicio - fim);
-      return Math.max(0,Math.min(1,bruto));
-    };
-
-    const tick=()=>{
-      const vh=window.innerHeight;
-      // Mola bem lenta e suave (gelatina cremosa)
-      const forca=-pos*0.042;
-      vel=(vel+forca)*0.88;
-      pos+=vel;
-
-      const skew=Math.max(-2.1,Math.min(2.1,pos*0.06));
-      const stretch=1+Math.min(0.025,Math.abs(pos)*0.0008);
-      const shift=Math.max(-11,Math.min(11,pos*0.3));
-
-      let precisaContinuar=Math.abs(pos)>0.02||Math.abs(vel)>0.02;
-
-      for(let i=0;i<alvos.length;i++){
-        const item=alvos[i];
-        const target=calcularAlvo(item,vh);
-        const diff=target-item.cur;
-        if(Math.abs(diff)>0.002){
-          item.cur+=diff*0.11;
-          precisaContinuar=true;
-        }else{
-          item.cur=target;
-        }
-
-        const p=item.cur;
-        const ease=1-Math.pow(1-p,3);
-        const fy=(1-ease)*44;
-        const fx=0.92+ease*0.08;
-        const fs=0.88+ease*0.12;
-        const fr=(1-ease)*5.5;
-        const fo=0.08+ease*0.92;
-
-        const st=item.el.style;
-        st.setProperty('--fo',fo.toFixed(3));
-        st.setProperty('--fy',fy.toFixed(2)+'px');
-        st.setProperty('--fx',fx.toFixed(4));
-        st.setProperty('--fs',fs.toFixed(4));
-        st.setProperty('--fr',fr.toFixed(2)+'deg');
-
-        const r=item.el.getBoundingClientRect();
-        if(r.bottom>=-120&&r.top<=vh+120&&(Math.abs(pos)>0.02||Math.abs(vel)>0.02)){
-          st.setProperty('--jk',skew.toFixed(3)+'deg');
-          st.setProperty('--js',stretch.toFixed(4));
-          st.setProperty('--jy',shift.toFixed(2)+'px');
-        }else{
-          st.removeProperty('--jk');
-          st.removeProperty('--js');
-          st.removeProperty('--jy');
+    const io=new IntersectionObserver((entries)=>{
+      for(const e of entries){
+        if(e.isIntersecting||e.boundingClientRect.top<0){
+          if(e.boundingClientRect.top<0) e.target.style.setProperty('--d','0ms');
+          e.target.classList.add('vis');
+          io.unobserve(e.target);
         }
       }
-
-      if(precisaContinuar){
-        requestAnimationFrame(tick);
-      }else{
-        rodando=false;
-      }
-    };
-
-    const acordar=()=>{
-      if(!rodando){rodando=true;requestAnimationFrame(tick)}
-    };
-
-    // Estado inicial ao carregar a página
-    acordar();
-
-    window.addEventListener('scroll',()=>{
-      const agora=window.scrollY;
-      const delta=Math.max(-60,Math.min(60,agora-ultimoY));
-      ultimoY=agora;
-      vel+=delta*0.1;
-      acordar();
-    },{passive:true});
-    window.addEventListener('resize',acordar,{passive:true});
+    },{threshold:0.08,rootMargin:'0px 0px -6% 0px'});
+    alvos.forEach(el=>{if(el.classList.contains('reveal')) io.observe(el)});
   }
 }
 </script>
