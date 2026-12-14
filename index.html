@@ -6,164 +6,288 @@
 <title>CRM Allcom · Padronização Visual</title>
 <link rel="icon" type="image/png" href="prints/favicon-allcom.png">
 <link rel="apple-touch-icon" href="prints/favicon-allcom.png">
-<meta name="description" content="Apresentação da padronização visual do CRM Allcom: filtros sob demanda, paginação consistente, abas adaptativas no celular e telas redesenhadas de ponta a ponta com comparador interativo antes e depois.">
+<meta name="description" content="Apresentação visual da padronização do CRM Allcom: comparador antes e depois, telas em desktop e celular, modal de confirmação interativo e menu lateral animado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE lançamento para o time de dev (pedido: "na pegada do site da apple"); design read: Apple-y, dials 7/4/4
-   IDEA a página de produto da Apple: um recurso por seção, título curto e grande, o produto em vitrine logo abaixo
-   PICTURE prints reais do CRM (08/12) em molduras de celular e de navegador, grandes, centralizados
-   COLOUR fundo #fbfbfd e lavanda suave #f4f2f7, tinta #1d1d1f, identidade Allcom em roxo #7e5395 e azul #5e7aba; blocos escuros (#0c0b10) em aprovações, carregamento e erros
-   TYPE fonte do sistema (SF Pro), Geist de reserva, 4 tamanhos
-   LAYOUT laptop: título centralizado, imagem larga abaixo, cada seção com um layout diferente; celular: mesma ordem, molduras em carrossel */
-:root{color-scheme:light dark;--purple:#7e5395;--blue:#5e7aba;--brand:linear-gradient(135deg,#5e7aba 0%,#7e5395 100%);--brand-text:light-dark(#7e5395,#b88cd4);--bg:light-dark(#fbfbfd,#0b0a0f);--alt:light-dark(#f4f2f7,#15141b);--ink:light-dark(#1d1d1f,#f2f2f5);--mute:light-dark(#6e6e73,#a5a3b0);--rule:light-dark(#ded9e6,#353240);--acc:light-dark(#7e5395,#b487cf);--acc2:light-dark(#5e7aba,#85a4e8);--card:light-dark(#fff,#1b1a22);--tint:light-dark(#f2ebf7,#241c2e);--tint2:light-dark(#ecf1fa,#1a2234)}
+:root{
+  color-scheme:light dark;
+  --purple:#7e5395;
+  --blue:#5e7aba;
+  --brand:linear-gradient(135deg,#5e7aba 0%,#7e5395 100%);
+  --bg:light-dark(#fbfbfd,#0b0a0f);
+  --alt:light-dark(#f4f2f7,#15141b);
+  --ink:light-dark(#1d1d1f,#f2f2f5);
+  --mute:light-dark(#6e6e73,#a5a3b0);
+  --rule:light-dark(#ded9e6,#353240);
+  --acc:light-dark(#7e5395,#b487cf);
+  --acc2:light-dark(#5e7aba,#85a4e8);
+  --card:light-dark(#fff,#1b1a22);
+  --tint:light-dark(#f2ebf7,#241c2e);
+  --tint2:light-dark(#ecf1fa,#1a2234);
+  --ok:light-dark(#1f7a4c,#52d18a);
+  --warn:light-dark(#b26a00,#f5b942);
+  --err:light-dark(#c62828,#ef6c6c);
+}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Geist","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Geist","Helvetica Neue",Arial,sans-serif;letter-spacing:-.015em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:color-mix(in srgb,var(--acc) 24%,transparent)}
 img{max-width:100%;display:block}
 a{color:var(--acc);text-decoration:none}
-a:hover{text-decoration:underline}
-a:focus-visible,button:focus-visible,.rail:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
-code{font:.88em/1.4 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:0;overflow-wrap:anywhere}
-.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--rule)}
-.nav>div{max-width:1180px;margin:auto;display:flex;align-items:center;gap:clamp(12px,1.5vw,18px);height:54px;padding:0 max(22px,env(safe-area-inset-left));white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,.rail:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+code{font:.85em/1.4 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:0;overflow-wrap:anywhere}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--rule)}
+.nav>div{max-width:1180px;margin:auto;display:flex;align-items:center;gap:clamp(10px,1.4vw,18px);height:54px;padding:0 max(22px,env(safe-area-inset-left));white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 .nav>div::-webkit-scrollbar{display:none}
 .nav .brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;flex:none;color:var(--ink)}
-.nav .brand img{height:26px;width:auto;display:block}
+.nav .brand img{height:26px;width:auto}
 .nav .brand .logo-dark{display:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nav .brand .logo-light{display:none}:root:not([data-theme=light]) .nav .brand .logo-dark{display:block}}
 :root[data-theme=dark] .nav .brand .logo-light{display:none}
 :root[data-theme=dark] .nav .brand .logo-dark{display:block}
-.nav b{font-size:19px;font-weight:600;flex:none}
-.nav a{color:var(--ink);font-size:13px;opacity:.8;flex:none;transition:color .2s,opacity .2s}
+.nav a{color:var(--ink);font-size:13px;font-weight:500;opacity:.78;flex:none;transition:color .2s,opacity .2s}
 .nav a:hover{color:var(--acc);opacity:1;text-decoration:none}
-.tema{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--rule);background:transparent;display:grid;place-items:center;cursor:pointer;margin-left:4px}
+.tema{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--rule);background:transparent;display:grid;place-items:center;cursor:pointer;margin-left:4px;transition:background .2s}
 .tema:hover{background:var(--alt)}
 .tema span{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);transition:transform .3s}
 :root[data-theme=dark] .tema span{transform:rotate(180deg)}
-.band{padding:clamp(64px,9vw,120px) max(22px,5vw)}
+
+/* Layout */
+.band{padding:clamp(56px,8vw,108px) max(22px,5vw)}
 .hero{background:radial-gradient(ellipse 75% 48% at 50% 0%,color-mix(in srgb,#7e5395 13%,transparent),color-mix(in srgb,#5e7aba 8%,transparent) 46%,transparent 76%)}
 .alt{background:var(--alt)}
+.dark{background:radial-gradient(ellipse 70% 42% at 50% 0%,rgb(126 83 149 / .22),rgb(94 122 186 / .11) 46%,transparent 74%),#0c0b10;color:#f2f2f5;--ink:#f2f2f5;--mute:#a5a3b0;--acc:#b487cf;--acc2:#85a4e8;--rule:#353240;--card:#1b1a22;--tint:#241c2e;--tint2:#1a2234}
 .in{max-width:980px;margin:auto}
 .wide{max-width:1180px;margin:auto}
 .c{text-align:center}
-h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Geist","Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.06;margin:0 auto;text-wrap:balance}
-h1{font-size:clamp(42px,6.6vw,80px);max-width:13ch}
-h2{font-size:clamp(34px,5vw,60px);max-width:16ch}
-h3{font-size:21px;font-weight:600;margin:0 0 6px;letter-spacing:-.015em}
-.kick{font-size:19px;font-weight:600;margin:0 0 10px;background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kick,:root:not([data-theme=light]) .figs strong,:root:not([data-theme=light]) .highlights strong{background:linear-gradient(135deg,#85a4e8 0%,#c092dc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}}
-:root[data-theme=dark] .kick,:root[data-theme=dark] .figs strong,:root[data-theme=dark] .highlights strong{background:linear-gradient(135deg,#85a4e8 0%,#c092dc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{font-size:clamp(19px,2.1vw,23px);line-height:1.42;font-weight:500;max-width:31em;margin:20px auto 0;color:var(--mute);text-wrap:pretty}
+
+/* Typography */
+h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Geist","Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:-.028em;line-height:1.06;margin:0 auto;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,76px);max-width:13ch}
+h2{font-size:clamp(32px,4.6vw,54px);max-width:16ch}
+h3{font-size:18px;font-weight:600;margin:0 0 4px;letter-spacing:-.015em}
+.lede{font-size:clamp(17px,1.9vw,21px);line-height:1.4;font-weight:500;max-width:34em;margin:14px auto 0;color:var(--mute);text-wrap:pretty}
 .lede b{color:var(--ink);font-weight:600}
-.links{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:24px;font-size:19px}
-.links a::after{content:" ›"}
-.phones{display:flex;gap:clamp(16px,3vw,40px);justify-content:center;align-items:flex-end;margin-top:clamp(44px,6vw,76px)}
-.phones>div{flex:0 1 270px}
-.phone{border:9px solid #1d1d1f;border-radius:46px;overflow:hidden;background:#0b0b0c;box-shadow:0 0 0 1px #48484a,0 30px 60px -20px rgb(29 29 31 / .35);aspect-ratio:390/844}
+.dica{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;color:var(--mute)}
+.dica b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--card);border:1px solid var(--rule);color:var(--ink);font-size:12px}
+
+/* Phones & Browser Frames */
+.phones{display:flex;gap:clamp(16px,3vw,36px);justify-content:center;align-items:flex-end;margin-top:clamp(36px,5vw,64px)}
+.phones>div{flex:0 1 268px}
+.phone{border:9px solid #1d1d1f;border-radius:44px;overflow:hidden;background:#0b0b0c;box-shadow:0 0 0 1px #48484a,0 28px 56px -20px rgb(29 29 31 / .35);aspect-ratio:390/844}
 .phone img{width:100%;height:100%;object-fit:cover;object-position:top}
-.lift{transform:translateY(-32px)}
-.cap{font-size:14px;color:var(--mute);text-align:center;margin-top:14px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:40px 32px;margin-top:60px;text-align:center}
-.figs strong{display:block;font-size:clamp(30px,3.8vw,44px);font-weight:700;letter-spacing:-.035em;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
-.figs span{display:block;margin-top:10px;font-size:15px;color:var(--mute)}
-.dark{background:radial-gradient(ellipse 70% 42% at 50% 0%,rgb(126 83 149 / .22),rgb(94 122 186 / .11) 46%,transparent 74%),#0c0b10;color:#f2f2f5;--ink:#f2f2f5;--mute:#a5a3b0;--acc:#b487cf;--acc2:#85a4e8;--rule:#353240;--card:#1b1a22}
-.flow{margin-top:60px;display:grid;gap:34px;text-align:left}
-.flow p{margin:0 0 10px;font-size:17px;font-weight:600}
-.flow p span{color:var(--mute);font-weight:500}
-.track{position:relative;height:56px;border-radius:14px;overflow:hidden;background:#1c1c1e}
-.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 14px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;transform-origin:left;animation:cresce .9s cubic-bezier(.2,.7,.2,1) both}
-@keyframes cresce{from{transform:scaleX(0)}}
-.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:8px;font-variant-numeric:tabular-nums}
-.note{font-size:15px;color:var(--mute);margin:30px auto 0;max-width:46em}
-.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:60px;text-align:left}
-.ba figure{margin:0}
-.ba img{border-radius:20px;border:1px solid var(--rule);width:100%}
-.ba figcaption{margin-top:14px;font-size:16px;color:var(--mute)}
-.ba figcaption b{display:block;color:var(--ink);font-size:17px}
-.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;margin-top:80px;text-align:left}
-.split .phones{margin-top:0}
-.feats{display:grid;gap:30px}
-.feats p{margin:0;color:var(--mute)}
-.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px;text-align:left}
-.bento>div{background:var(--card);border-radius:20px;padding:32px}
-.bento .big{grid-row:span 2;display:flex;flex-direction:column}
-.bento .tint{background:linear-gradient(145deg,var(--tint2),var(--tint));border:1px solid color-mix(in srgb,#7e5395 16%,var(--rule))}
-.bento p{margin:0;color:var(--mute)}
-.bento pre{margin:24px 0 0;padding:20px;border-radius:14px;background:var(--alt);overflow-x:auto;font-size:15px}
-.browser{border-radius:18px;overflow:hidden;border:1px solid var(--rule);background:var(--card);box-shadow:0 24px 50px -24px rgb(29 29 31 / .28)}
-.browser>i{display:flex;padding:11px 16px;border-bottom:1px solid var(--rule)}
-.browser>i::before{content:"";width:11px;height:11px;border-radius:50%;background:#ff5f57;box-shadow:18px 0 #febc2e,36px 0 #28c840}
-.shot{margin:60px 0 0}
-figcaption{margin-top:14px;font-size:16px;color:var(--mute);text-align:left}
+.lift{transform:translateY(-28px)}
+.cap{font-size:13px;font-weight:500;color:var(--mute);text-align:center;margin-top:12px}
+.browser{border-radius:16px;overflow:hidden;border:1px solid var(--rule);background:var(--card);box-shadow:0 24px 50px -24px rgb(29 29 31 / .28)}
+.browser>i{display:flex;padding:10px 14px;border-bottom:1px solid var(--rule)}
+.browser>i::before{content:"";width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 #febc2e,32px 0 #28c840}
+.shot{margin:44px 0 0}
+figcaption{margin-top:12px;font-size:15px;color:var(--mute);text-align:left}
 figcaption b{color:var(--ink);font-weight:600}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
-.duo figure{margin:0}
-.combo{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,.8fr);gap:32px;align-items:end;margin-top:28px;text-align:left}
+
+/* Metrics */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.2em,1fr));gap:28px 24px;margin-top:44px;text-align:center}
+.figs strong{display:block;font-size:clamp(30px,3.8vw,44px);font-weight:700;letter-spacing:-.035em;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--acc)}
+.figs>div:nth-child(even) strong{color:var(--acc2)}
+.figs span{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
+
+/* Visual Flow Chips */
+.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px;text-align:left}
+.pill{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 22px;display:flex;align-items:flex-start;gap:14px}
+.pill.tint{background:linear-gradient(145deg,var(--tint2),var(--tint));border-color:color-mix(in srgb,#7e5395 22%,var(--rule))}
+.pill .ic{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--tint);color:var(--acc)}
+.pill:nth-child(even) .ic{background:var(--tint2);color:var(--acc2)}
+.pill p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+
+/* Before/After & Split & Combo */
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:44px;text-align:left}
+.ba figure{margin:0}
+.ba img{border-radius:18px;border:1px solid var(--rule);width:100%}
+.ba figcaption{margin-top:12px;font-size:15px;color:var(--mute)}
+.ba figcaption b{display:block;color:var(--ink);font-size:16px}
+.split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,5vw,68px);align-items:center;margin-top:56px;text-align:left}
+.split .phones{margin-top:0}
+.feats{display:grid;gap:20px}
+.feats>div{padding:16px 18px;border-radius:14px;background:var(--alt);border:1px solid var(--rule)}
+.dark .feats>div{background:var(--card)}
+.feats p{margin:0;font-size:14px;color:var(--mute)}
+.combo{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,.8fr);gap:28px;align-items:end;margin-top:28px;text-align:left}
 .combo figure{margin:0}
-.combo .phone{max-width:280px;margin-inline:auto}
-.railwrap{position:relative;margin-top:60px}
-.rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(22px,5vw) 28px;margin:0 calc(-1 * max(22px,5vw));text-align:left;scrollbar-width:thin}
-.rail figure{flex:0 0 min(900px,86vw);margin:0;scroll-snap-align:center}
-.setas{display:flex;justify-content:center;gap:12px;margin-top:6px}
-.setas button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.combo .phone{max-width:270px;margin-inline:auto}
+
+/* Carousel Rail */
+.railwrap{position:relative;margin-top:44px}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(22px,5vw) 24px;margin:0 calc(-1 * max(22px,5vw));text-align:left;scrollbar-width:thin}
+.rail figure{flex:0 0 min(880px,86vw);margin:0;scroll-snap-align:center}
+.setas{display:flex;justify-content:center;gap:12px;margin-top:4px}
+.setas button{width:42px;height:42px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;transition:background .2s}
 .setas button:hover{background:var(--alt)}
-.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:60px;text-align:left}
-.rules div{background:var(--card);border-radius:20px;padding:28px}
-.rules p{margin:0;color:var(--mute);font-size:16px}
-.rules .ico{display:block;width:44px;height:44px;border-radius:12px;background:var(--tint);margin-bottom:18px;position:relative}
-.rules .ico::after{content:"";position:absolute;inset:13px;border:2px solid var(--acc);border-radius:4px}
-.rules div:nth-child(even) .ico{background:var(--tint2)}
-.rules div:nth-child(even) .ico::after{border-color:var(--acc2)}
-.rules .l::after{inset:13px 22px 13px 13px}
-.rules .r::after{inset:13px 13px 13px 22px}
-.rules .o::after{border-radius:50%}
-.scroll{overflow-x:auto;margin-top:56px}
-table{width:100%;border-collapse:collapse;font-size:16px}
-th{font-size:14px;color:var(--mute);font-weight:600;text-align:left;padding:0 14px 12px}
-td{padding:18px 14px;vertical-align:top}
-tbody tr+tr td{border-top:1px solid var(--rule)}
-td:first-child{font-weight:600;white-space:nowrap}
-td:last-child{white-space:nowrap;font-weight:600;color:var(--acc)}
-.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;margin-top:56px}
-.groups ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;grid-column:1/-1}
-.groups li{background:var(--alt);border-radius:18px;padding:24px 26px;color:var(--mute);font-size:16px}
-.groups li b{display:block;color:var(--ink);font-weight:600;font-size:17px;margin-bottom:4px}
-.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:60px}
-.guide section{background:var(--bg);border-radius:20px;padding:32px}
-.guide h3{font-size:24px;margin-bottom:20px}
-.guide dl{margin:0;display:grid;gap:18px}
-.guide dt{font-weight:600}
-.guide dd{margin:2px 0 0;color:var(--mute);font-size:16px}
-.highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px;text-align:left}
-.highlights div{background:var(--alt);border-radius:20px;padding:30px}
-.highlights strong{display:block;font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:10px;background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
-.highlights p{margin:0;color:var(--mute);font-size:16px}
-footer{padding:28px max(22px,5vw) 44px;font-size:13px;color:var(--mute);background:var(--alt);border-top:1px solid var(--rule)}
-footer div{max-width:980px;margin:auto}
+
+/* Live Interactive Demos (Modal de Confirmação + Menu Lateral) */
+.demo-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:24px;margin-top:44px;text-align:left;align-items:stretch}
+.demo-box{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.demo-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.demo-head h3{margin:0;font-size:17px}
+.demo-tabs{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:var(--alt);border:1px solid var(--rule)}
+.demo-tabs button{border:0;background:transparent;color:var(--mute);font:600 12px/1 inherit;padding:7px 12px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.demo-tabs button[aria-pressed=true]{background:var(--brand);color:#fff}
+
+/* Live Modal Preview (1:1 com ModalDefaultConfirmation.tsx) */
+.m-stage{flex:1;display:grid;place-items:center;padding:24px 16px;border-radius:14px;background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--m-acc) 12%,transparent),transparent 70%),var(--alt);border:1px solid var(--rule);position:relative;overflow:hidden}
+.m-card{width:100%;max-width:440px;border-radius:16px;background:var(--card);box-shadow:0 24px 48px rgb(0 0 0 / .16);border:1px solid var(--rule);overflow:hidden;transition:border-color .25s}
+.m-top{padding:18px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--rule);background:linear-gradient(135deg,color-mix(in srgb,var(--m-acc) 11%,transparent),color-mix(in srgb,var(--m-acc) 3%,transparent))}
+.m-ico{width:44px;height:44px;flex:none;border-radius:11px;background:var(--m-acc);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px color-mix(in srgb,var(--m-acc) 35%,transparent);transition:background .25s}
+.m-top strong{display:block;font-size:16px;color:var(--ink)}
+.m-top>div span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.m-body{padding:20px;display:grid;gap:16px}
+.m-alert{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:11px;background:color-mix(in srgb,var(--m-acc) 9%,transparent);border:1px solid color-mix(in srgb,var(--m-acc) 30%,transparent);font-size:13.5px;color:var(--ink);line-height:1.45}
+.m-alert svg{flex:none;margin-top:2px;color:var(--m-acc)}
+.m-sw{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;font-size:13.5px;font-weight:500;color:var(--ink)}
+.m-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.m-track{width:38px;height:22px;border-radius:999px;background:var(--rule);position:relative;flex:none;transition:background .2s}
+.m-track::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / .25);transition:transform .2s}
+.m-sw input:checked+.m-track{background:var(--m-acc)}
+.m-sw input:checked+.m-track::after{transform:translateX(16px)}
+.m-foot{padding:14px 20px;display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--rule);background:color-mix(in srgb,var(--alt) 65%,transparent)}
+.m-btn{border-radius:9px;padding:8px 16px;font:600 13px/1 inherit;cursor:pointer;border:1px solid var(--rule);background:transparent;color:var(--ink);transition:opacity .2s,background .2s,transform .15s}
+.m-btn:hover{background:var(--alt)}
+.m-btn.ok{background:var(--m-acc);border-color:var(--m-acc);color:#fff}
+.m-btn.ok:disabled{opacity:.38;cursor:not-allowed}
+.m-btn.ok:not(:disabled):active{transform:scale(.97)}
+.m-toast{position:absolute;bottom:14px;left:50%;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#1d1d1f;color:#fff;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:600;transition:opacity .25s,transform .25s;white-space:nowrap}
+.m-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Live Sidebar Preview */
+.sb-stage{flex:1;display:flex;align-items:stretch;gap:14px;padding:18px;border-radius:14px;background:var(--alt);border:1px solid var(--rule);min-height:290px}
+.sb-nav{width:230px;flex:none;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px;transition:width .28s cubic-bezier(.2,.8,.2,1)}
+.sb-nav.mini{width:64px}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;border:0;background:transparent;color:var(--ink);font:500 13.5px/1 inherit;cursor:pointer;width:100%;text-align:left;transition:background .18s}
+.sb-item:hover{background:var(--alt)}
+.sb-item.act{background:var(--tint);color:var(--acc);font-weight:600}
+.sb-item svg{flex:none}
+.sb-item .lbl{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity .2s}
+.sb-item .chev{flex:none;transition:transform .24s ease}
+.sb-item[aria-expanded=true] .chev{transform:rotate(90deg)}
+.sb-nav.mini .lbl,.sb-nav.mini .chev{opacity:0;width:0;overflow:hidden}
+.sb-sub{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .26s cubic-bezier(.2,.8,.2,1),opacity .22s ease;margin-left:18px;padding-left:12px;border-left:1.5px solid color-mix(in srgb,var(--acc) 35%,var(--rule))}
+.sb-sub.open{grid-template-rows:1fr;opacity:1}
+.sb-nav.mini .sb-sub{grid-template-rows:0fr;opacity:0;border-left-color:transparent}
+.sb-sub>div{overflow:hidden;display:grid;gap:2px;padding:2px 0}
+.sb-sub span{font-size:13px;color:var(--mute);padding:7px 8px;border-radius:8px;cursor:default}
+.sb-sub span:first-child{color:var(--ink);font-weight:500;background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.sb-canvas{flex:1;border-radius:12px;background:var(--card);border:1px dashed var(--rule);padding:16px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.sb-bar{height:10px;border-radius:999px;background:var(--alt)}
+.sb-bar.w1{width:55%;background:color-mix(in srgb,var(--acc) 28%,var(--alt))}
+.sb-bar.w2{width:85%}
+.sb-bar.w3{width:70%}
+.sb-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.sb-cards i{display:block;height:46px;border-radius:10px;background:var(--alt)}
+
+/* Rules (4 visual schematics) */
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px;text-align:left}
+.rules>div{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:22px}
+.rules p{margin:0;color:var(--mute);font-size:14px}
+.schem{height:58px;border-radius:11px;background:var(--alt);border:1px solid var(--rule);margin-bottom:14px;padding:10px;display:flex;flex-direction:column;justify-content:space-between}
+.schem-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.schem i{display:block;height:8px;border-radius:4px;background:var(--rule)}
+.schem .b1{width:46%;background:var(--acc)}
+.schem .b2{width:34%;background:var(--acc2)}
+.schem .b3{width:24%;background:var(--rule)}
+.schem .box{flex:1;border-radius:6px;background:var(--card);border:1px solid var(--rule);display:flex;align-items:center;padding:0 8px;gap:6px}
+.schem .dots{display:flex;gap:6px;align-items:center;height:100%}
+.schem .dots b{width:18px;height:18px;border-radius:50%;display:block}
+
+/* Timeline */
+.flow{margin-top:44px;display:grid;gap:28px;text-align:left}
+.flow p{margin:0 0 8px;font-size:16px;font-weight:600}
+.flow p span{color:var(--mute);font-weight:500;margin-left:6px}
+.track{position:relative;height:54px;border-radius:14px;overflow:hidden;background:#1c1c1e}
+.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 14px;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;transform-origin:left;animation:cresce .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cresce{from{transform:scaleX(0)}}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:6px;font-variant-numeric:tabular-nums}
+
+/* Visual Deliveries Grid (replaces dense 17-row table) */
+.deliv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px;text-align:left}
+.deliv>div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:15px 16px;display:flex;align-items:flex-start;gap:11px}
+.chk{width:22px;height:22px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);display:grid;place-items:center;margin-top:1px}
+.deliv b{display:block;font-size:14.5px;color:var(--ink)}
+.deliv span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+
+/* Reliability Stat Pills (replaces 12 prose cards) */
+.fixes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px;text-align:left}
+.fixes>div{background:var(--alt);border:1px solid var(--rule);border-radius:16px;padding:18px}
+.fixes strong{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums}
+.fixes>div:nth-child(even) strong{color:var(--acc2)}
+.fixes b{display:block;font-size:14.5px;margin-top:6px;color:var(--ink)}
+.fixes span{display:block;font-size:13px;color:var(--mute);margin-top:3px}
+
+/* Compact Visual Guide */
+.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;text-align:left}
+.guide section{background:var(--bg);border:1px solid var(--rule);border-radius:18px;padding:24px}
+.guide h3{font-size:19px;margin-bottom:14px;color:var(--acc)}
+.guide section:nth-child(2) h3{color:var(--acc2)}
+.guide ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.guide li{font-size:14px;color:var(--mute);padding-left:14px;position:relative}
+.guide li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.guide section:nth-child(2) li::before{background:var(--acc2)}
+.guide li b{color:var(--ink);font-weight:600}
+
+/* Highlights */
+.highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;text-align:left}
+.highlights div{background:var(--alt);border:1px solid var(--rule);border-radius:18px;padding:24px}
+.highlights strong{display:block;font-size:clamp(24px,2.8vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:8px;color:var(--acc)}
+.highlights div:nth-child(2) strong{color:var(--acc2)}
+.highlights p{margin:0;color:var(--mute);font-size:14.5px}
+
+footer{padding:24px max(22px,5vw) 36px;font-size:13px;color:var(--mute);background:var(--alt);border-top:1px solid var(--rule);text-align:center}
+
+/* Before/After Slider */
 .cmp{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;--x:50%}
 .cmp img{width:100%;display:block}
 .cmp img.a{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .phone .cmp{height:100%}.phone .cmp img{height:100%;object-fit:cover;object-position:top}
 .cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgb(0 0 0 / .18);pointer-events:none}
-.cmp .bar::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#1d1d1f;display:grid;place-items:center;font-size:17px;font-weight:700;letter-spacing:2px;box-shadow:0 6px 18px rgb(0 0 0 / .28)}
+.cmp .bar::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:#1d1d1f;display:grid;place-items:center;font-size:16px;font-weight:700;letter-spacing:2px;box-shadow:0 6px 18px rgb(0 0 0 / .28)}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .cmp:has(input:focus-visible) .bar::after{outline:3px solid var(--acc);outline-offset:3px}
-.tag{position:absolute;top:12px;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:600;background:rgb(29 29 31 / .72);color:#fff;pointer-events:none;letter-spacing:0;transition:opacity .2s}
+.tag{position:absolute;top:12px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:rgb(29 29 31 / .74);color:#fff;pointer-events:none;transition:opacity .2s}
 .ta{left:12px}.td{right:12px}
 .cmp[data-x="0"] .ta,.cmp[data-x="100"] .td{opacity:0}
 .modo{display:flex;flex:none;border:1px solid var(--rule);border-radius:999px;padding:2px;gap:2px}
-.modo button{border:0;background:transparent;color:var(--ink);font:600 13px/1 inherit;font-family:inherit;padding:8px 12px;border-radius:999px;cursor:pointer;min-height:32px}
+.modo button{border:0;background:transparent;color:var(--ink);font:600 12.5px/1 inherit;padding:7px 11px;border-radius:999px;cursor:pointer;min-height:30px}
 .modo button[aria-pressed=true]{background:var(--brand);color:#fff}
-.dica{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:15px;color:var(--mute)}
-.dica b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--card);border:1px solid var(--rule);color:var(--ink);font-size:13px}
-@media(max-width:734px){.modo button{padding:8px 10px}}
-@media(max-width:480px){.nav .brand img{height:22px}.nav>div a.cta{display:none}.modo{margin-right:auto}}
-@media(max-width:900px){.guide,.highlights{grid-template-columns:minmax(0,1fr)}.split,.combo{grid-template-columns:minmax(0,1fr)}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:734px){.phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * max(22px,5vw));padding:36px max(22px,5vw) 8px}.phones>div{flex:0 0 72%;scroll-snap-align:center}.lift{transform:none}.ba,.bento,.duo,.groups ul{grid-template-columns:minmax(0,1fr)}.bento .big{grid-row:auto}.nav a{display:none}.nav a.cta{display:inline}}
-@media(max-width:600px){.rules{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th{display:none}tbody tr{display:grid;gap:4px;padding:14px 0}tbody tr+tr{border-top:1px solid var(--rule)}td{padding:0;border:0!important;white-space:normal!important}}
+
+/* Responsive */
+@media(max-width:960px){
+  .demo-grid,.guide,.highlights,.pills,.split,.combo{grid-template-columns:minmax(0,1fr)}
+  .rules,.fixes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .deliv{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:734px){
+  .phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * max(22px,5vw));padding:30px max(22px,5vw) 8px}
+  .phones>div{flex:0 0 72%;scroll-snap-align:center}
+  .lift{transform:none}
+  .ba{grid-template-columns:minmax(0,1fr)}
+  .nav a{display:none}
+  .nav a.cta{display:inline}
+  .sb-stage{flex-direction:column}
+  .sb-nav{width:100%}
+  .sb-nav.mini{width:100%}
+}
+@media(max-width:560px){
+  .rules,.fixes,.deliv{grid-template-columns:minmax(0,1fr)}
+  .nav .brand img{height:22px}
+  .nav>div a.cta{display:none}
+  .modo{margin-right:auto}
+}
+
+/* Scroll Motion */
 .jelly{transform:perspective(1200px) translate3d(0,calc(var(--fy,0px) + var(--jy,0px)),0) rotateX(var(--fr,0deg)) skewY(var(--jk,0deg)) scale(var(--fx,1),calc(var(--fs,1) * var(--js,1)));opacity:var(--fo,1);transform-origin:center center;will-change:transform,opacity}
 .lift .jelly{transform:perspective(1200px) translate3d(0,calc(var(--fy,0px) + var(--jy,0px)),0) rotateX(var(--fr,0deg)) skewY(var(--jk,0deg)) scale(var(--fx,1),calc(var(--fs,1) * var(--js,1)))}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seg{animation:none}.jelly{transform:none!important;opacity:1!important}}
@@ -176,28 +300,25 @@ footer div{max-width:980px;margin:auto}
   <a href="#filtros">Filtros</a>
   <a href="#aprovacoes">Aprovações</a>
   <a href="#notificacoes">Notificações</a>
-  <a href="#config">Configurações</a>
   <a href="#dashboards">Dashboards</a>
   <a href="#telas">Telas</a>
   <a href="#detalhes">Detalhes</a>
-  <a href="#erros">Telas de erro</a>
-  <a href="#entregas">Entregas</a>
-  <a class="cta" href="#guia">Guia</a>
+  <a href="#interacoes">Modais &amp; Menu</a>
+  <a href="#erros">Erros</a>
+  <a class="cta" href="#entregas">Entregas</a>
   <div class="modo" role="group" aria-label="Mostrar nos prints"><button type="button" data-m="100" aria-pressed="false">Antes</button><button type="button" data-m="50" aria-pressed="true">Comparar</button><button type="button" data-m="0" aria-pressed="false">Depois</button></div>
   <button class="tema" id="tema" type="button" aria-label="Mudar para o tema escuro"><span></span></button>
 </div></nav>
 
 <section class="band hero c">
   <div class="wide">
-    <p class="kick">CRM Allcom · Nova Experiência Visual</p>
     <h1>O CRM inteiro, com uma cara só.</h1>
-    <p class="lede">Filtros que só buscam quando você manda, tabelas que voltam para a página 1, abas pensadas para o celular e telas consistentes de ponta a ponta. <b>Do lead ao dashboard.</b></p>
-    <p class="dica"><b aria-hidden="true">‹ ›</b>Arraste a barra de cada print: à esquerda a versão anterior, à direita o novo padrão.</p>
-    <div class="links"><a href="#entregas">Ver o que foi entregue</a><a href="#guia">Ver o guia de padrões</a></div>
+    <p class="lede">Do lead ao dashboard — um só padrão visual no desktop e no celular.</p>
+    <p class="dica"><b aria-hidden="true">‹ ›</b>Arraste a barra para comparar Antes e Depois</p>
     <div class="phones">
-      <div><div class="phone"><div class="cmp"><img src="prints/depois/m-aprovacoes.jpg" alt="Depois: Aprovações no celular com abas, filtro fechado e a tabela" loading="lazy"><img class="a" src="prints/antes/m-aprovacoes.jpg" alt="Antes, na main: Aprovações no celular com abas, filtro fechado e a tabela" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Aprovações no celular com abas, filtro fechado e a tabela"></div></div><p class="cap">Aprovações</p></div>
-      <div class="lift"><div class="phone"><div class="cmp"><img src="prints/depois/m-gestao-itens.jpg" alt="Depois: Gestão de itens no celular com o filtro aberto e campos curtos em pares" loading="lazy"><img class="a" src="prints/antes/m-gestao-itens.jpg" alt="Antes, na main: Gestão de itens no celular com o filtro aberto e campos curtos em pares" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Gestão de itens no celular com o filtro aberto e campos curtos em pares"></div></div><p class="cap">Gestão de itens, campos em pares</p></div>
-      <div><div class="phone"><div class="cmp"><img src="prints/depois/m-estoque.jpg" alt="Depois: Estoque de simcards no celular com botões dois por linha" loading="lazy"><img class="a" src="prints/antes/m-estoque.jpg" alt="Antes, na main: Estoque de simcards no celular com botões dois por linha" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Estoque de simcards no celular com botões dois por linha"></div></div><p class="cap">Estoque, botões 2 por linha</p></div>
+      <div><div class="phone"><div class="cmp"><img src="prints/depois/m-aprovacoes.jpg" alt="Depois: Aprovações no celular" loading="lazy"><img class="a" src="prints/antes/m-aprovacoes.jpg" alt="Antes: Aprovações no celular" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Aprovações no celular"></div></div><p class="cap">Aprovações</p></div>
+      <div class="lift"><div class="phone"><div class="cmp"><img src="prints/depois/m-gestao-itens.jpg" alt="Depois: Gestão de itens no celular" loading="lazy"><img class="a" src="prints/antes/m-gestao-itens.jpg" alt="Antes: Gestão de itens no celular" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Gestão de itens no celular"></div></div><p class="cap">Gestão de itens</p></div>
+      <div><div class="phone"><div class="cmp"><img src="prints/depois/m-estoque.jpg" alt="Depois: Estoque no celular" loading="lazy"><img class="a" src="prints/antes/m-estoque.jpg" alt="Antes: Estoque no celular" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Estoque no celular"></div></div><p class="cap">Estoque</p></div>
     </div>
   </div>
 </section>
@@ -205,13 +326,12 @@ footer div{max-width:980px;margin:auto}
 <section class="band alt c">
   <div class="in">
     <h2>Menos código. Mais padrão.</h2>
-    <p class="lede">Uma revisão completa da experiência do produto — mais leve, mais coerente e pronta para crescer, incluindo a correção do erro 500 nas rotas dos Correios.</p>
     <div class="figs">
       <div><strong>842</strong><span>arquivos no PR</span></div>
       <div><strong>-17.094</strong><span>linhas removidas</span></div>
       <div><strong>+15.640</strong><span>linhas adicionadas</span></div>
       <div><strong>165</strong><span>tabelas revisadas</span></div>
-      <div><strong>0</strong><span>filtros que buscam ao digitar</span></div>
+      <div><strong>0</strong><span>buscas ao digitar</span></div>
     </div>
   </div>
 </section>
@@ -219,15 +339,21 @@ footer div{max-width:980px;margin:auto}
 <section class="band c" id="filtros">
   <div class="wide">
     <h2>Pesquisar quando você quiser.</h2>
-    <p class="lede">Digitar ou escolher uma opção não dispara mais nada. A busca roda no <b>Pesquisar</b> ou no Enter, e <b>Limpar Filtros</b> zera tudo. Os dois voltam para a página 1.</p>
-    <figure class="shot"><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-leads.jpg" alt="Depois: Lista de leads com filtro em grade, Pesquisar e Limpar Filtros" loading="lazy"><img class="a" src="prints/antes/d-leads.jpg" alt="Antes, na main: Lista de leads com filtro em grade, Pesquisar e Limpar Filtros" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Lista de leads com filtro em grade, Pesquisar e Limpar Filtros"></div></div><figcaption><b>Lista de Leads.</b> Título, caixa "Filtros" com os campos em grade, Pesquisar e Limpar à esquerda e Excel colado à direita do título.</figcaption></figure>
-    <div class="bento">
-      <div class="big"><h3>Rascunho e aplicado</h3><p>O filtro guarda o que está sendo digitado. A tabela só usa o que foi aplicado, e a página volta para 1 no mesmo clique.</p><pre><code>const pesquisar = () =&gt; {
-  setAplicado(rascunho)
-  setPaginationModel(p =&gt; ({ ...p, page: 0 }))
-}</code></pre></div>
-      <div class="tint"><h3>Paginação com os filtros</h3><p>Usuários, Lora, Operadora, Plataformas, Promoções, Isenção de fretes, Saldo comodato e Formas de envio perdiam o filtro ao trocar de página. Agora mantêm.</p></div>
-      <div><h3>Página 1 é a 1</h3><p>Usuários CRM, Transferências, Etiquetas, Simcard isca, Unidade de Negócio e Relatórios mandavam para a API a página contada a partir do zero.</p></div>
+    <p class="lede">Busca só no <b>Pesquisar</b> ou Enter. <b>Limpar</b> zera tudo e volta à página 1.</p>
+    <figure class="shot"><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-leads.jpg" alt="Depois: Lista de leads" loading="lazy"><img class="a" src="prints/antes/d-leads.jpg" alt="Antes: Lista de leads" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Lista de Leads"></div></div><figcaption><b>Lista de Leads</b> · Grade de filtros, ações à esquerda e Excel na linha do título.</figcaption></figure>
+    <div class="pills">
+      <div class="pill tint">
+        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <div><h3>Rascunho → Aplicado</h3><p>Digitar não dispara requisição; a tabela lê só o filtro aplicado.</p></div>
+      </div>
+      <div class="pill">
+        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg></span>
+        <div><h3>Filtros preservados</h3><p>Trocar de página mantém todos os filtros ativos.</p></div>
+      </div>
+      <div class="pill">
+        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 12h6"/><path d="M12 9v6"/></svg></span>
+        <div><h3>Página 1 é a 1</h3><p>Pesquisar e Limpar sempre retornam para a primeira página.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -235,11 +361,11 @@ footer div{max-width:980px;margin:auto}
 <section class="band dark c" id="aprovacoes">
   <div class="wide">
     <h2>Aprovar sem procurar.</h2>
-    <p class="lede">Abas, filtro e tabela no mesmo card. Nas regras, cada card abre a tabela logo abaixo; no celular, ela aparece embaixo do card tocado.</p>
-    <figure class="shot"><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-aprovacoes.jpg" alt="Depois: Tela de aprovações com abas de cadastro, filtro e tabela com status em etiqueta" loading="lazy"><img class="a" src="prints/antes/d-aprovacoes.jpg" alt="Antes, na main: Tela de aprovações com abas de cadastro, filtro e tabela com status em etiqueta" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Tela de aprovações com abas de cadastro, filtro e tabela com status em etiqueta"></div></div><figcaption><b>Aprovações.</b> O X de cada campo só apaga o texto; quem busca é o Pesquisar. Status em etiqueta colorida.</figcaption></figure>
+    <p class="lede">Abas, filtro e tabela no mesmo card. Regras em grid com ícone e atalho.</p>
+    <figure class="shot"><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-aprovacoes.jpg" alt="Depois: Aprovações" loading="lazy"><img class="a" src="prints/antes/d-aprovacoes.jpg" alt="Antes: Aprovações" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Aprovações"></div></div><figcaption><b>Aprovações</b> · Status em etiqueta colorida e limpeza de campo sem disparo acidental.</figcaption></figure>
     <div class="combo">
-      <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-regras.jpg" alt="Depois: Regras de aprovação com o card de Simcard selecionado e a tabela aberta abaixo" loading="lazy"><img class="a" src="prints/antes/d-regras.jpg" alt="Antes, na main: Regras de aprovação com o card de Simcard selecionado e a tabela aberta abaixo" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Regras de aprovação com o card de Simcard selecionado e a tabela aberta abaixo"></div></div><figcaption><b>Regras de aprovação.</b> Um grid de cards com ícone e atalho, no lugar dos botões "Acessar" coloridos.</figcaption></figure>
-      <div><div class="phone"><div class="cmp"><img src="prints/depois/m-regras.jpg" alt="Depois: Regras de aprovação no celular, cards empilhados" loading="lazy"><img class="a" src="prints/antes/m-regras.jpg" alt="Antes, na main: Regras de aprovação no celular, cards empilhados" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Regras de aprovação no celular, cards empilhados"></div></div><p class="cap">Celular: um card por linha</p></div>
+      <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-regras.jpg" alt="Depois: Regras de aprovação" loading="lazy"><img class="a" src="prints/antes/d-regras.jpg" alt="Antes: Regras de aprovação" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Regras de aprovação"></div></div><figcaption><b>Regras de aprovação</b> · Cards com ícone e tabela aberta logo abaixo.</figcaption></figure>
+      <div><div class="phone"><div class="cmp"><img src="prints/depois/m-regras.jpg" alt="Depois: Regras no celular" loading="lazy"><img class="a" src="prints/antes/m-regras.jpg" alt="Antes: Regras no celular" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Regras no celular"></div></div><p class="cap">Celular · um card por linha</p></div>
     </div>
   </div>
 </section>
@@ -247,10 +373,10 @@ footer div{max-width:980px;margin:auto}
 <section class="band c" id="notificacoes">
   <div class="wide">
     <h2>Notificações sem ruído.</h2>
-    <p class="lede">Separadas em <b>Não lidas</b> e <b>Lidas</b>, com ação de <b>Visualizar todas</b> em um toque. Na web, um card unificado; no celular, cards fáceis de ler e modal compacto.</p>
+    <p class="lede">Abas <b>Não lidas</b> e <b>Lidas</b>, <b>Visualizar todas</b> e excluir direto na visualização.</p>
     <div class="combo">
-      <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-notificacoes.jpg" alt="Depois: Notificações no desktop em card unificado com abas Não lidas e Lidas e botão Visualizar todas" loading="lazy"><img class="a" src="prints/antes/d-notificacoes.jpg" alt="Antes: Tabela antiga de notificações no desktop" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Notificações no desktop"></div></div><figcaption><b>Notificações na web.</b> Abas Não lidas e Lidas, botão Visualizar todas e linhas limpas com ícone por tipo, sem texto cortado.</figcaption></figure>
-      <div><div class="phone"><div class="cmp"><img src="prints/depois/m-notificacoes.jpg" alt="Depois: Notificações no celular em cards com seletor de abas e botão Visualizar todas" loading="lazy"><img class="a" src="prints/antes/m-notificacoes.jpg" alt="Antes: Tabela cortada de notificações no celular" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Notificações no celular"></div></div><p class="cap">Celular: cards com ponto de não lida e leitura imediata</p></div>
+      <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-notificacoes.jpg" alt="Depois: Notificações no desktop" loading="lazy"><img class="a" src="prints/antes/d-notificacoes.jpg" alt="Antes: Notificações no desktop" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Notificações desktop"></div></div><figcaption><b>Web</b> · Card unificado, ícone por tipo e sem texto cortado.</figcaption></figure>
+      <div><div class="phone"><div class="cmp"><img src="prints/depois/m-notificacoes.jpg" alt="Depois: Notificações no celular" loading="lazy"><img class="a" src="prints/antes/m-notificacoes.jpg" alt="Antes: Notificações no celular" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Notificações celular"></div></div><p class="cap">Celular · cards limpos</p></div>
     </div>
   </div>
 </section>
@@ -258,32 +384,32 @@ footer div{max-width:980px;margin:auto}
 <section class="band alt c" id="config">
   <div class="wide">
     <h2>Configurações em pares.</h2>
-    <p class="lede">Todos os cards com a mesma altura e lado a lado com o que combina: <b>Motivos com Envio Parcial, Verticais com Sub Verticais, as duas de POS juntas e cobrança no fim.</b></p>
+    <p class="lede">Cards da mesma altura, agrupados por assunto e ações com cores semânticas.</p>
     <div class="combo">
-      <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-config.jpg" alt="Depois: Tela de configurações com os cards em pares e da mesma altura" loading="lazy"><img class="a" src="prints/antes/d-config.jpg" alt="Antes, na main: Tela de configurações com os cards em pares e da mesma altura" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Tela de configurações com os cards em pares e da mesma altura"></div></div><figcaption><b>Configurações.</b> Pausar virou um botão laranja de pausa (antes era um relógio cinza), a lixeira só fica vermelha no hover e o "+" de adicionar ganhou dica.</figcaption></figure>
-      <div><div class="phone"><div class="cmp"><img src="prints/depois/m-config.jpg" alt="Depois: Configurações no celular" loading="lazy"><img class="a" src="prints/antes/m-config.jpg" alt="Antes, na main: Configurações no celular" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Configurações no celular"></div></div><p class="cap">Celular: nome longo quebra a linha, os botões ficam à direita</p></div>
+      <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-config.jpg" alt="Depois: Configurações" loading="lazy"><img class="a" src="prints/antes/d-config.jpg" alt="Antes: Configurações" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Configurações"></div></div><figcaption><b>Configurações</b> · Pares alinhados, pausar em laranja e excluir em destaque no hover.</figcaption></figure>
+      <div><div class="phone"><div class="cmp"><img src="prints/depois/m-config.jpg" alt="Depois: Configurações no celular" loading="lazy"><img class="a" src="prints/antes/m-config.jpg" alt="Antes: Configurações no celular" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Configurações celular"></div></div><p class="cap">Celular · ações alinhadas</p></div>
     </div>
   </div>
 </section>
 
 <section class="band c" id="dashboards">
   <div class="wide">
-    <h2>Dashboards com o mesmo cabeçalho.</h2>
-    <p class="lede">Título padrão com subtítulo, filtros com Pesquisar e Limpar e exportação à direita. Os cards com cadeado aparecem assim para quem não é gestor.</p>
+    <h2>Dashboards no mesmo ritmo.</h2>
+    <p class="lede">Cabeçalho padrão, filtros unificados e exportação sempre à direita.</p>
     <div class="railwrap">
-      <div class="rail" id="rail-dash" tabindex="0" aria-label="Prints dos dashboards, role para o lado">
-        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-dash-cancelamento.jpg" alt="Depois: Dashboard de cancelamento com indicadores, gráfico por tipo de multa e filtros" loading="lazy"><img class="a" src="prints/antes/d-dash-cancelamento.jpg" alt="Antes, na main: Dashboard de cancelamento com indicadores, gráfico por tipo de multa e filtros" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Dashboard de cancelamento com indicadores, gráfico por tipo de multa e filtros"></div></div><figcaption><b>Cancelamento.</b> Período, cliente e vendedor com Pesquisar e Limpar Filtros.</figcaption></figure>
-        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-dash-lorawan.jpg" alt="Depois: Dashboard LoRaWAN com total da base e gráfico diário" loading="lazy"><img class="a" src="prints/antes/d-dash-lorawan.jpg" alt="Antes, na main: Dashboard LoRaWAN com total da base e gráfico diário" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Dashboard LoRaWAN com total da base e gráfico diário"></div></div><figcaption><b>LoRaWAN.</b> Competência e Exportar Excel na linha do título.</figcaption></figure>
-        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-dash-satelital.jpg" alt="Depois: Dashboard Satelital com total da base e gráfico diário" loading="lazy"><img class="a" src="prints/antes/d-dash-satelital.jpg" alt="Antes, na main: Dashboard Satelital com total da base e gráfico diário" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Dashboard Satelital com total da base e gráfico diário"></div></div><figcaption><b>Satelital.</b> Mesmo cabeçalho do LoRaWAN.</figcaption></figure>
-        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-dash-contas.jpg" alt="Depois: Dashboard de contas com gráficos de rosca por fase e por ocupação" loading="lazy"><img class="a" src="prints/antes/d-dash-contas.jpg" alt="Antes, na main: Dashboard de contas com gráficos de rosca por fase e por ocupação" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Dashboard de contas com gráficos de rosca por fase e por ocupação"></div></div><figcaption><b>Contas.</b> Contas por fase, por ocupação e por estado.</figcaption></figure>
-        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-dash-vendas3.jpg" alt="Depois: Dashboard de vendas 3.0 com abas e cards" loading="lazy"><img class="a" src="prints/antes/d-dash-vendas3.jpg" alt="Antes, na main: Dashboard de vendas 3.0 com abas e cards" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Dashboard de vendas 3.0 com abas e cards"></div></div><figcaption><b>Vendas 3.0.</b> Abas por produto; cards com cadeado para o perfil sem acesso.</figcaption></figure>
+      <div class="rail" id="rail-dash" tabindex="0" aria-label="Prints dos dashboards">
+        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-dash-cancelamento.jpg" alt="Dashboard de cancelamento" loading="lazy"><img class="a" src="prints/antes/d-dash-cancelamento.jpg" alt="Antes: Dashboard de cancelamento" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Dashboard Cancelamento"></div></div><figcaption><b>Cancelamento</b></figcaption></figure>
+        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-dash-lorawan.jpg" alt="Dashboard LoRaWAN" loading="lazy"><img class="a" src="prints/antes/d-dash-lorawan.jpg" alt="Antes: Dashboard LoRaWAN" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Dashboard LoRaWAN"></div></div><figcaption><b>LoRaWAN</b></figcaption></figure>
+        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-dash-satelital.jpg" alt="Dashboard Satelital" loading="lazy"><img class="a" src="prints/antes/d-dash-satelital.jpg" alt="Antes: Dashboard Satelital" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Dashboard Satelital"></div></div><figcaption><b>Satelital</b></figcaption></figure>
+        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-dash-contas.jpg" alt="Dashboard de contas" loading="lazy"><img class="a" src="prints/antes/d-dash-contas.jpg" alt="Antes: Dashboard de contas" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Dashboard Contas"></div></div><figcaption><b>Contas</b></figcaption></figure>
+        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-dash-vendas3.jpg" alt="Dashboard Vendas 3.0" loading="lazy"><img class="a" src="prints/antes/d-dash-vendas3.jpg" alt="Antes: Dashboard Vendas 3.0" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Dashboard Vendas 3.0"></div></div><figcaption><b>Vendas 3.0</b></figcaption></figure>
       </div>
       <div class="setas"><button type="button" data-rail="rail-dash" data-dir="-1" aria-label="Anterior">‹</button><button type="button" data-rail="rail-dash" data-dir="1" aria-label="Próximo">›</button></div>
     </div>
     <div class="phones">
-      <div><div class="phone"><img src="prints/m-dash-vendas3.jpg" alt="Dashboard de Vendas 3.0 no celular com abas em seletor com ícone" loading="lazy"></div><p class="cap">Vendas 3.0 · abas em seletor</p></div>
-      <div class="lift"><div class="phone"><img src="prints/m-dash-cancelamento.jpg" alt="Dashboard de Cancelamento no celular com filtros e KPIs empilhados" loading="lazy"></div><p class="cap">Cancelamento · filtros e KPIs</p></div>
-      <div><div class="phone"><img src="prints/m-dash-contas.jpg" alt="Dashboard de Contas no celular com gráfico de rosca" loading="lazy"></div><p class="cap">Contas · gráficos em 390 px</p></div>
+      <div><div class="phone"><img src="prints/m-dash-vendas3.jpg" alt="Vendas 3.0 no celular" loading="lazy"></div><p class="cap">Vendas 3.0 · seletor</p></div>
+      <div class="lift"><div class="phone"><img src="prints/m-dash-cancelamento.jpg" alt="Cancelamento no celular" loading="lazy"></div><p class="cap">Cancelamento · KPIs</p></div>
+      <div><div class="phone"><img src="prints/m-dash-contas.jpg" alt="Contas no celular" loading="lazy"></div><p class="cap">Contas · 390 px</p></div>
     </div>
   </div>
 </section>
@@ -291,44 +417,157 @@ footer div{max-width:980px;margin:auto}
 <section class="band alt c" id="estoque">
   <div class="wide">
     <h2>Alerta sem gritar.</h2>
-    <p class="lede">O vinho e o laranja-queimado viraram tons leves do tema, e os botões ganharam hierarquia: <b>Nova Entrada em destaque</b>, o resto com contorno.</p>
-    <figure class="shot"><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-estoque.jpg" alt="Depois: Estoque de simcards com linhas de alerta em tons suaves" loading="lazy"><img class="a" src="prints/antes/d-estoque.jpg" alt="Antes, na main: Estoque de simcards com linhas de alerta em tons suaves" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Estoque de simcards com linhas de alerta em tons suaves"></div></div><figcaption><b>Estoque.</b> Nova Entrada em destaque, os outros botões com contorno e o filtro padrão.</figcaption></figure>
+    <p class="lede">Tons suaves do tema e hierarquia clara nos botões.</p>
+    <figure class="shot"><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-estoque.jpg" alt="Depois: Estoque de simcards" loading="lazy"><img class="a" src="prints/antes/d-estoque.jpg" alt="Antes: Estoque de simcards" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Estoque"></div></div><figcaption><b>Estoque</b> · Nova Entrada em destaque e linhas de alerta suaves.</figcaption></figure>
   </div>
 </section>
 
 <section class="band c" id="telas">
   <div class="wide">
     <h2>Toda tela, a mesma cara.</h2>
-    <p class="lede">Capturas reais a 1440 px e a 390 px, lado a lado entre a versão anterior e o novo padrão — mesma base, outra experiência.</p>
+    <p class="lede">Capturas reais a 1440 px e 390 px.</p>
     <div class="railwrap">
-      <div class="rail" id="rail-telas" tabindex="0" aria-label="Prints das telas, role para o lado">
-        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-gestao-itens.jpg" alt="Depois: Gestão de itens no desktop" loading="lazy"><img class="a" src="prints/antes/d-gestao-itens.jpg" alt="Antes, na main: Gestão de itens no desktop" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Gestão de itens no desktop"></div></div><figcaption><b>Gestão de Itens.</b> Grade única de 4 por linha; Excel e PDF à direita do título.</figcaption></figure>
-        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-contas.jpg" alt="Depois: Lista de contas no desktop" loading="lazy"><img class="a" src="prints/antes/d-contas.jpg" alt="Antes, na main: Lista de contas no desktop" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Lista de contas no desktop"></div></div><figcaption><b>Contas.</b> Nome com reticências, badges inteiros e coluna de ação estreita.</figcaption></figure>
-        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-forecast.jpg" alt="Depois: Forecast no desktop" loading="lazy"><img class="a" src="prints/antes/d-forecast.jpg" alt="Antes, na main: Forecast no desktop" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Forecast no desktop"></div></div><figcaption><b>Forecast.</b> A coluna de ação some quando nenhuma linha é editável.</figcaption></figure>
-        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-gateways.jpg" alt="Depois: Gateways Orbcomm no desktop" loading="lazy"><img class="a" src="prints/antes/d-gateways.jpg" alt="Antes, na main: Gateways Orbcomm no desktop" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Gateways Orbcomm no desktop"></div></div><figcaption><b>Gateways Orbcomm.</b> Filtro e tabela no mesmo card; botão de criar à esquerda.</figcaption></figure>
-        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-atualizar-plano.jpg" alt="Depois: Atualizações de plano no desktop" loading="lazy"><img class="a" src="prints/antes/d-atualizar-plano.jpg" alt="Antes, na main: Atualizações de plano no desktop" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Atualizações de plano no desktop"></div></div><figcaption><b>Atualizações de Plano.</b> Título novo e 9 filtros em 3 linhas de 3.</figcaption></figure>
-        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-relatorios.jpg" alt="Depois: Relatórios personalizados no desktop" loading="lazy"><img class="a" src="prints/antes/d-relatorios.jpg" alt="Antes, na main: Relatórios personalizados no desktop" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Relatórios personalizados no desktop"></div></div><figcaption><b>Relatórios personalizados.</b> Um card só e borda suave nos relatórios.</figcaption></figure>
-        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-email.jpg" alt="Depois: Relatório de e-mails no desktop" loading="lazy"><img class="a" src="prints/antes/d-email.jpg" alt="Antes, na main: Relatório de e-mails no desktop" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Relatório de e-mails no desktop"></div></div><figcaption><b>Relatório de E-mails.</b> Filtro e tabela no mesmo card.</figcaption></figure>
+      <div class="rail" id="rail-telas" tabindex="0" aria-label="Prints das telas">
+        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-gestao-itens.jpg" alt="Gestão de itens" loading="lazy"><img class="a" src="prints/antes/d-gestao-itens.jpg" alt="Antes: Gestão de itens" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Gestão de Itens"></div></div><figcaption><b>Gestão de Itens</b></figcaption></figure>
+        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-contas.jpg" alt="Lista de contas" loading="lazy"><img class="a" src="prints/antes/d-contas.jpg" alt="Antes: Lista de contas" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Contas"></div></div><figcaption><b>Contas</b></figcaption></figure>
+        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-forecast.jpg" alt="Forecast" loading="lazy"><img class="a" src="prints/antes/d-forecast.jpg" alt="Antes: Forecast" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Forecast"></div></div><figcaption><b>Forecast</b></figcaption></figure>
+        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-gateways.jpg" alt="Gateways Orbcomm" loading="lazy"><img class="a" src="prints/antes/d-gateways.jpg" alt="Antes: Gateways Orbcomm" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Gateways Orbcomm"></div></div><figcaption><b>Gateways Orbcomm</b></figcaption></figure>
+        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-atualizar-plano.jpg" alt="Atualizações de plano" loading="lazy"><img class="a" src="prints/antes/d-atualizar-plano.jpg" alt="Antes: Atualizações de plano" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Atualizações de Plano"></div></div><figcaption><b>Atualizações de Plano</b></figcaption></figure>
+        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-relatorios.jpg" alt="Relatórios personalizados" loading="lazy"><img class="a" src="prints/antes/d-relatorios.jpg" alt="Antes: Relatórios personalizados" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Relatórios personalizados"></div></div><figcaption><b>Relatórios personalizados</b></figcaption></figure>
+        <figure><div class="browser"><i></i><div class="cmp"><img src="prints/depois/d-email.jpg" alt="Relatório de e-mails" loading="lazy"><img class="a" src="prints/antes/d-email.jpg" alt="Antes: Relatório de e-mails" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Relatório de E-mails"></div></div><figcaption><b>Relatório de E-mails</b></figcaption></figure>
       </div>
       <div class="setas"><button type="button" data-rail="rail-telas" data-dir="-1" aria-label="Anterior">‹</button><button type="button" data-rail="rail-telas" data-dir="1" aria-label="Próximo">›</button></div>
     </div>
     <div class="phones">
-      <div><div class="phone"><div class="cmp"><img src="prints/depois/m-leads.jpg" alt="Depois: Leads no celular com filtros fechados" loading="lazy"><img class="a" src="prints/antes/m-leads.jpg" alt="Antes, na main: Leads no celular com filtros fechados" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Leads no celular com filtros fechados"></div></div><p class="cap">Leads</p></div>
-      <div class="lift"><div class="phone"><div class="cmp"><img src="prints/depois/m-contas.jpg" alt="Depois: Contas no celular" loading="lazy"><img class="a" src="prints/antes/m-contas.jpg" alt="Antes, na main: Contas no celular" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Contas no celular"></div></div><p class="cap">Contas</p></div>
-      <div><div class="phone"><div class="cmp"><img src="prints/depois/m-home.jpg" alt="Depois: Home no celular com o resumo do dia" loading="lazy"><img class="a" src="prints/antes/m-home.jpg" alt="Antes, na main: Home no celular com o resumo do dia" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois: Home no celular com o resumo do dia"></div></div><p class="cap">Home</p></div>
+      <div><div class="phone"><div class="cmp"><img src="prints/depois/m-leads.jpg" alt="Leads no celular" loading="lazy"><img class="a" src="prints/antes/m-leads.jpg" alt="Antes: Leads no celular" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Leads celular"></div></div><p class="cap">Leads</p></div>
+      <div class="lift"><div class="phone"><div class="cmp"><img src="prints/depois/m-contas.jpg" alt="Contas no celular" loading="lazy"><img class="a" src="prints/antes/m-contas.jpg" alt="Antes: Contas no celular" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Contas celular"></div></div><p class="cap">Contas</p></div>
+      <div><div class="phone"><div class="cmp"><img src="prints/depois/m-home.jpg" alt="Home no celular" loading="lazy"><img class="a" src="prints/antes/m-home.jpg" alt="Antes: Home no celular" loading="lazy"><span class="tag ta">Antes</span><span class="tag td">Depois</span><i class="bar" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar Home celular"></div></div><p class="cap">Home</p></div>
     </div>
   </div>
 </section>
 
-<section class="band alt c" id="padroes">
+<section class="band alt c" id="interacoes">
+  <div class="wide">
+    <h2>Teste aqui mesmo.</h2>
+    <p class="lede">O novo <b>modal de confirmação</b> (em 35 formulários) e o <b>menu lateral animado</b> — interativos.</p>
+    <div class="demo-grid">
+      <div class="demo-box">
+        <div class="demo-head">
+          <h3>Modal de confirmação padrão</h3>
+          <div class="demo-tabs" role="group" aria-label="Tipo de modal">
+            <button type="button" data-modal="default" aria-pressed="true">Padrão</button>
+            <button type="button" data-modal="warning" aria-pressed="false">Aviso</button>
+            <button type="button" data-modal="danger" aria-pressed="false">Perigo</button>
+          </div>
+        </div>
+        <div class="m-stage" id="m-stage" style="--m-acc:#7e5395">
+          <div class="m-card" role="dialog" aria-label="Prévia do modal de confirmação">
+            <div class="m-top">
+              <span class="m-ico" id="m-ico" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              </span>
+              <div>
+                <strong id="m-title">Confirmar envio</strong>
+                <span id="m-sub">Abre somente após a validação dos campos</span>
+              </div>
+            </div>
+            <div class="m-body">
+              <div class="m-alert">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <span id="m-desc">Revise os dados preenchidos antes de confirmar esta operação no CRM.</span>
+              </div>
+              <label class="m-sw">
+                <input type="checkbox" id="m-chk">
+                <span class="m-track" aria-hidden="true"></span>
+                <span>Confirmo que os dados estão corretos.</span>
+              </label>
+            </div>
+            <div class="m-foot">
+              <button type="button" class="m-btn" id="m-cancel">Cancelar</button>
+              <button type="button" class="m-btn ok" id="m-ok" disabled>Confirmar</button>
+            </div>
+          </div>
+          <div class="m-toast" id="m-toast" role="status" aria-live="polite">Ação confirmada!</div>
+        </div>
+      </div>
+
+      <div class="demo-box">
+        <div class="demo-head">
+          <h3>Menu lateral animado</h3>
+          <div class="demo-tabs" role="group" aria-label="Modo do menu">
+            <button type="button" data-sb="open" aria-pressed="true">Expandido</button>
+            <button type="button" data-sb="mini" aria-pressed="false">Recolhido</button>
+          </div>
+        </div>
+        <div class="sb-stage">
+          <div class="sb-nav" id="sb-nav">
+            <button type="button" class="sb-item act" data-grp="g1" aria-expanded="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span class="lbl">Comercial</span>
+              <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <div class="sb-sub open" id="g1"><div>
+              <span>Oportunidades</span>
+              <span>Leads</span>
+              <span>Pedidos</span>
+            </div></div>
+
+            <button type="button" class="sb-item" data-grp="g2" aria-expanded="false">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span class="lbl">Aprovações</span>
+              <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <div class="sb-sub" id="g2"><div>
+              <span>Pendentes</span>
+              <span>Regras</span>
+            </div></div>
+
+            <button type="button" class="sb-item" data-grp="g3" aria-expanded="false">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span class="lbl">Configurações</span>
+              <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <div class="sb-sub" id="g3"><div>
+              <span>Parâmetros</span>
+              <span>Usuários</span>
+            </div></div>
+          </div>
+          <div class="sb-canvas" aria-hidden="true">
+            <div class="sb-bar w1"></div>
+            <div class="sb-bar w2"></div>
+            <div class="sb-bar w3"></div>
+            <div class="sb-cards"><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band c" id="padroes">
   <div class="in">
-    <h2>Cada coisa no seu lugar.</h2>
-    <p class="lede">Quatro regras que agora valem em todas as telas.</p>
+    <h2>Quatro regras visuais.</h2>
     <div class="rules">
-      <div><span class="ico l"></span><h3>Criar à esquerda</h3><p>"Novo", "Adicionar" e "Cadastrar" ficam à esquerda, abaixo do título. Cerca de 28 telas mudaram.</p></div>
-      <div><span class="ico r"></span><h3>Exportar à direita</h3><p>Excel e PDF na linha do título, colados à direita. Em aba ou modal, na linha do título dela.</p></div>
-      <div><span class="ico"></span><h3>Um card só</h3><p>Filtro e tabela juntos, sem card dentro de card e sem título repetido.</p></div>
-      <div><span class="ico o"></span><h3>Cor do tema</h3><p>Alertas e bordas com <code>color-mix</code> das cores do tema, sem hex fixo nem borda sem cor.</p></div>
+      <div>
+        <div class="schem" aria-hidden="true"><div class="schem-row"><i class="b3"></i><i></i></div><div class="schem-row"><i class="b1"></i></div></div>
+        <h3>Criar à esquerda</h3>
+        <p>Logo abaixo do título.</p>
+      </div>
+      <div>
+        <div class="schem" aria-hidden="true"><div class="schem-row"><i class="b3"></i><i class="b2"></i></div><div class="schem-row"><i style="width:100%"></i></div></div>
+        <h3>Exportar à direita</h3>
+        <p>Excel e PDF na linha do título.</p>
+      </div>
+      <div>
+        <div class="schem" aria-hidden="true"><div class="box"><i class="b1"></i><i class="b3"></i></div></div>
+        <h3>Um card só</h3>
+        <p>Filtro e tabela juntos.</p>
+      </div>
+      <div>
+        <div class="schem" aria-hidden="true"><div class="dots"><b style="background:#7e5395"></b><b style="background:#5e7aba"></b><b style="background:color-mix(in srgb,#7e5395 25%,transparent)"></b></div></div>
+        <h3>Cor do tema</h3>
+        <p>Claro e escuro nativos.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -336,52 +575,50 @@ footer div{max-width:980px;margin:auto}
 <section class="band dark c" id="carregamento">
   <div class="in">
     <h2>Carrega uma vez. E pronto.</h2>
-    <p class="lede">Antes, a rodinha sumia, entrava um esqueleto e a tela carregava de novo. Agora é <b>uma rodinha só</b>.</p>
+    <p class="lede">Menu e permissões chegam juntos — sem piscar duas vezes.</p>
     <div class="flow">
-      <div><p>Antes <span>três estados seguidos na tela</span></p><div class="track" id="antes"></div><div class="axis"><span>0 s</span><span>3,5 s</span><span>7 s</span></div></div>
-      <div><p>Depois <span>menu e permissões chegam juntos</span></p><div class="track" id="depois"></div><div class="axis"><span>0 s</span><span>3,5 s</span><span>7 s</span></div></div>
+      <div><p>Antes <span>três etapas seguidas</span></p><div class="track" id="antes"></div><div class="axis"><span>0 s</span><span>3,5 s</span><span>7 s</span></div></div>
+      <div><p>Depois <span>uma etapa só</span></p><div class="track" id="depois"></div><div class="axis"><span>0 s</span><span>3,5 s</span><span>7 s</span></div></div>
     </div>
-    <p class="note">Menu e permissões chegam juntos em uma única etapa — a tela abre pronta, sem piscar duas vezes.</p>
   </div>
 </section>
 
 <section class="band c" id="celular">
   <div class="wide">
     <h2>Feito para caber na mão.</h2>
-    <p class="lede">O cabeçalho mostra só o essencial. Filtros fechados, busca em modal e botões meio a meio.</p>
     <div class="ba">
-      <figure><img src="prints/m-home-antes.jpg" alt="Resumo do dia antes, com o texto espremido numa coluna estreita"><figcaption><b>Antes</b>O botão roubava metade da largura do resumo do dia.</figcaption></figure>
-      <figure><img src="prints/m-home-depois.jpg" alt="Resumo do dia depois, com o texto na largura toda e a ação embaixo"><figcaption><b>Depois</b>O texto ocupa a largura e a ação desce.</figcaption></figure>
+      <figure><img src="prints/m-home-antes.jpg" alt="Resumo do dia antes"><figcaption><b>Antes</b> · Botão espremia o texto.</figcaption></figure>
+      <figure><img src="prints/m-home-depois.jpg" alt="Resumo do dia depois"><figcaption><b>Depois</b> · Largura cheia e ação abaixo.</figcaption></figure>
     </div>
     <div class="split">
       <div class="phones">
-        <div><div class="phone"><img src="prints/m-busca-modal.jpg" alt="Busca global aberta como modal sobre a página escurecida"></div><p class="cap">Busca global em modal</p></div>
-        <div><div class="phone"><img src="prints/m-menu-usuario.jpg" alt="Menu do usuário aberto com o avatar inteiro"></div><p class="cap">Cabeçalho que cabe</p></div>
+        <div><div class="phone"><img src="prints/m-busca-modal.jpg" alt="Busca global em modal"></div><p class="cap">Busca em modal</p></div>
+        <div><div class="phone"><img src="prints/m-menu-usuario.jpg" alt="Menu do usuário"></div><p class="cap">Cabeçalho limpo</p></div>
       </div>
       <div class="feats">
-        <div><h3>Abas em seletor com ícone</h3><p>Toda barra de abas — padrão MUI ou customizada — vira um seletor elegante no celular, mantendo ícone e contadores.</p></div>
-        <div><h3>Busca global de ponta a ponta</h3><p>O botão de fechar entra no campo e libera a largura inteira da tela para os resultados.</p></div>
-        <div><h3>Campos curtos em pares</h3><p>IDs, Sim/Não e cards de saldo dividem a linha; filtros abrem só a partir de 600 px.</p></div>
-        <div><h3>Modais sempre flutuantes no celular</h3><p>Nenhum modal ocupa a tela inteira no celular: todos abrem flutuando com margem e cantos arredondados, enquanto os botões flutuantes recuam para trás.</p></div>
+        <div><h3>Abas em seletor</h3><p>Ícone e contadores preservados no celular.</p></div>
+        <div><h3>Busca de ponta a ponta</h3><p>Largura inteira livre para os resultados.</p></div>
+        <div><h3>Campos curtos em pares</h3><p>IDs, Sim/Não e saldos dividem a linha.</p></div>
+        <div><h3>Modais flutuantes</h3><p>Margem limpa e botões flutuantes recuados.</p></div>
       </div>
     </div>
     <div class="phones">
-      <div><div class="phone"><img src="prints/m-metas.jpg" alt="Gestão de Metas no celular com abas em seletor" loading="lazy"></div><p class="cap">Gestão de Metas</p></div>
-      <div class="lift"><div class="phone"><img src="prints/m-tabela-precos.jpg" alt="Tabela de Preços no celular com seletor de abas e filtros recolhidos" loading="lazy"></div><p class="cap">Tabela de Preços · abas com ícone</p></div>
-      <div><div class="phone"><img src="prints/m-alline-insights.jpg" alt="Alline Insights no celular com indicadores em pares" loading="lazy"></div><p class="cap">Alline Insights · 390 px</p></div>
+      <div><div class="phone"><img src="prints/m-metas.jpg" alt="Gestão de Metas no celular" loading="lazy"></div><p class="cap">Metas</p></div>
+      <div class="lift"><div class="phone"><img src="prints/m-tabela-precos.jpg" alt="Tabela de Preços no celular" loading="lazy"></div><p class="cap">Tabela de Preços</p></div>
+      <div><div class="phone"><img src="prints/m-alline-insights.jpg" alt="Alline Insights no celular" loading="lazy"></div><p class="cap">Alline Insights</p></div>
     </div>
   </div>
 </section>
 
 <section class="band alt c" id="detalhes">
   <div class="wide">
-    <h2>Do funil ao pedido, tudo no mesmo nível.</h2>
-    <p class="lede">Telas de detalhe redesenhadas com <b>card unificado</b>, nova barra de etapas do funil, indicadores em linha única, botão voltar em todas as 14 subtelas e 100% das gavetas ocupando a largura inteira no celular.</p>
-    <figure class="shot"><div class="browser"><i></i><img src="prints/d-oportunidade-detalhe.jpg" alt="Detalhe da Oportunidade no desktop com card unificado e nova barra de etapas do funil" loading="lazy"></div><figcaption><b>Detalhe da Oportunidade.</b> Cabeçalho compacto e etapas do funil unificados em um único card, progresso visual, navegação por setas sem scrollbar e abas padronizadas.</figcaption></figure>
-    <figure class="shot"><div class="browser"><i></i><img src="prints/d-pedido-detalhe.jpg" alt="Detalhe do Pedido no desktop com botão voltar, 3 indicadores em linha única, abas sublinhadas e card de item limpo" loading="lazy"></div><figcaption><b>Detalhe do Pedido.</b> Botão voltar integrado ao cabeçalho, indicadores alinhados em 1 linha, abas no padrão sublinhado, título dentro do card e card de item limpo sem repetição em caixa alta.</figcaption></figure>
+    <h2>Do funil ao pedido.</h2>
+    <p class="lede">Card unificado, nova barra de etapas, botão Voltar em 14 subtelas e gavetas 100% no mobile.</p>
+    <figure class="shot"><div class="browser"><i></i><img src="prints/d-oportunidade-detalhe.jpg" alt="Detalhe da Oportunidade no desktop" loading="lazy"></div><figcaption><b>Detalhe da Oportunidade</b> · Cabeçalho e etapas do funil no mesmo card.</figcaption></figure>
+    <figure class="shot"><div class="browser"><i></i><img src="prints/d-pedido-detalhe.jpg" alt="Detalhe do Pedido no desktop" loading="lazy"></div><figcaption><b>Detalhe do Pedido</b> · Voltar integrado, indicadores em linha única e abas sublinhadas.</figcaption></figure>
     <div class="phones">
-      <div><div class="phone"><img src="prints/m-oportunidades.jpg" alt="Lista de Oportunidades no celular com abas em seletor e filtros recolhidos" loading="lazy"></div><p class="cap">Oportunidades · abas em seletor</p></div>
-      <div class="lift"><div class="phone"><img src="prints/m-oportunidade-detalhe.jpg" alt="Detalhe da Oportunidade no celular com cabeçalho compacto, etapa do funil e abas em seletor" loading="lazy"></div><p class="cap">Detalhe da Oportunidade · 390 px</p></div>
+      <div><div class="phone"><img src="prints/m-oportunidades.jpg" alt="Lista de Oportunidades no celular" loading="lazy"></div><p class="cap">Oportunidades · 390 px</p></div>
+      <div class="lift"><div class="phone"><img src="prints/m-oportunidade-detalhe.jpg" alt="Detalhe da Oportunidade no celular" loading="lazy"></div><p class="cap">Detalhe · 390 px</p></div>
     </div>
   </div>
 </section>
@@ -389,99 +626,80 @@ footer div{max-width:980px;margin:auto}
 <section class="band dark c" id="erros">
   <div class="wide">
     <h2>Erros com a cara do produto.</h2>
-    <p class="lede">Sem ilustrações antigas. As páginas <b>404, 403, 401 e 500</b> ganharam código em degradê, emblema flutuante e ações diretas — no desktop e no celular.</p>
-    <figure class="shot"><div class="browser"><i></i><img src="prints/d-erro-404.jpg" alt="Nova tela 404 no desktop com código em degradê e emblema flutuante" loading="lazy"></div><figcaption><b>Página 404.</b> Tipografia limpa, código em degradê na cor do tema e navegação direta para voltar ou ir ao início.</figcaption></figure>
+    <p class="lede">404, 403, 401 e 500 unificados no padrão do tema.</p>
+    <figure class="shot"><div class="browser"><i></i><img src="prints/d-erro-404.jpg" alt="Nova tela 404" loading="lazy"></div><figcaption><b>404</b> · Tipografia limpa e navegação direta.</figcaption></figure>
     <div class="split">
       <div class="phones">
-        <div><div class="phone"><img src="prints/m-erro-403.jpg" alt="Nova tela 403 Acesso negado no celular" loading="lazy"></div><p class="cap">403 · Acesso negado</p></div>
-        <div><div class="phone"><img src="prints/m-erro-500.jpg" alt="Nova tela 500 no celular com estilos independentes do tema" loading="lazy"></div><p class="cap">500 · Resposta garantida</p></div>
+        <div><div class="phone"><img src="prints/m-erro-403.jpg" alt="Nova tela 403" loading="lazy"></div><p class="cap">403 · Acesso negado</p></div>
+        <div><div class="phone"><img src="prints/m-erro-500.jpg" alt="Nova tela 500" loading="lazy"></div><p class="cap">500 · Resposta garantida</p></div>
       </div>
       <div class="feats">
-        <div><h3>Sem ilustrações legadas</h3><p>Um único componente de erro cobre 404, 403, 401, 500 e bloqueios de permissão com identidade consistente.</p></div>
-        <div><h3>Funciona até fora do tema</h3><p>A tela 500 usa medidas explícitas em pixels para renderizar perfeitamente mesmo quando o tema não carrega.</p></div>
-        <div><h3>Permissão integrada ao layout</h3><p>O bloqueio de acesso por módulo mantém a mesma clareza visual e botões adaptados para toque no celular.</p></div>
+        <div><h3>Componente único</h3><p>404, 403, 401, 500 e bloqueio de módulo.</p></div>
+        <div><h3>Resiste sem tema</h3><p>Tela 500 com medidas explícitas em pixels.</p></div>
+        <div><h3>Pronto para toque</h3><p>Botões adaptados no celular.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="entregas">
-  <div class="in">
-    <div class="c">
-      <h2>Tudo no mesmo padrão.</h2>
-      <p class="lede">Cada módulo revisado para que o CRM inteiro responda do mesmo jeito, no desktop e no celular.</p>
-    </div>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Entrega</th><th>O que mudou</th><th>Status</th></tr></thead>
-        <tbody>
-          <tr><td>Pesquisar e Limpar</td><td>Em todo filtro de tela. Nenhuma busca ao digitar ou ao escolher opção; o X de um campo só apaga o texto.</td><td>Entregue</td></tr>
-          <tr><td>Página 1 garantida</td><td>Pesquisar e Limpar voltam para a página 1 nas 165 tabelas com paginação; a troca de página mantém o filtro aplicado.</td><td>Entregue</td></tr>
-          <tr><td>Filtro padrão</td><td>Caixa "Filtros", grade sem campo sozinho na linha, botões fora da grade e calendários no tema.</td><td>Entregue</td></tr>
-          <tr><td>Card único</td><td>E-mails, gateways, relatórios personalizados, atualizar plano e transferências em um só card, sem duplicidade visual.</td><td>Entregue</td></tr>
-          <tr><td>Criar e exportar</td><td>Botões de criar à esquerda abaixo do título; Excel e PDF na linha do título, à direita.</td><td>Entregue</td></tr>
-          <tr><td>Abas no celular</td><td>Toda barra de abas (MUI e customizadas) se transforma automaticamente em um seletor com ícone, contadores e fundo destacado no celular, mantendo as abas no desktop.</td><td>Entregue</td></tr>
-          <tr><td>Central de notificações</td><td>Nova experiência com abas Não lidas e Lidas, botão Visualizar todas, opção de Excluir direto na visualização, dropdown redesenhado, cards no celular e card unificado na web.</td><td>Entregue</td></tr>
-          <tr><td>Telas de erro e acesso</td><td>Páginas 404, 403, 401 e 500 redesenhadas no padrão do tema, sem ilustrações antigas, e bloqueio de permissão integrado ao layout.</td><td>Entregue</td></tr>
-          <tr><td>Detalhe de Oportunidade</td><td>Card unificado (cabeçalho + etapas do funil com stepper sem scrollbar no desktop e seletor com progresso no celular), botão Voltar, envio/compartilhamento real de pedidos, títulos dentro do card e gavetas 100% no mobile.</td><td>Entregue</td></tr>
-          <tr><td>Pedidos, Leads e Itens</td><td>Detalhe de pedido e gestão de itens padronizados (cabeçalho limpo, indicadores em linha única, abas no padrão sublinhado, card horizontal de Lead, modal de detalhes em 2 colunas) e botão Voltar em todas as 14 telas de detalhe/criação.</td><td>Entregue</td></tr>
-          <tr><td>Confirmação de formulários</td><td>Modal de confirmação padrão com switch obrigatório ("Confirmo que os dados estão corretos.") integrado em 35 formulários: abre somente após a validação dos campos, substituindo os switches antigos espalhados e adaptado aos modos claro e escuro.</td><td>Entregue</td></tr>
-          <tr><td>Menu lateral e submenus</td><td>Animação suave de altura e opacidade ao expandir e recolher grupos, recuo à esquerda com linha guia vertical nos submenus e, no modo livre, ícones sempre visíveis no topo ao recolher.</td><td>Entregue</td></tr>
-          <tr><td>Movimento e acessibilidade</td><td>Respeito automático a <code>prefers-reduced-motion</code>, transições limitadas a propriedades específicas e fundo decorativo suavizado.</td><td>Entregue</td></tr>
-          <tr><td>Experiência mobile</td><td>Varredura completa em 390 px em todo o CRM: 100% das gavetas ocupando largura total no celular, zero estouro horizontal, modais sempre flutuantes, botões flutuantes ocultos no carregamento e recuados atrás de modais.</td><td>Entregue</td></tr>
-          <tr><td>Identidade por app</td><td>Título da aba, favicon e logo lateral atualizam imediatamente ao trocar de aplicativo no CRM.</td><td>Entregue</td></tr>
-          <tr><td>Configurações</td><td>Cards da mesma altura, em pares por assunto, pausar e excluir com cores próprias e linha que não quebra no celular.</td><td>Entregue</td></tr>
-          <tr><td>Cores do tema</td><td>Estoque, alertas e bordas usando a paleta nativa do tema, funcionando bem nos modos claro e escuro.</td><td>Entregue</td></tr>
-        </tbody>
-      </table>
+<section class="band alt c" id="entregas">
+  <div class="wide">
+    <h2>Tudo entregue.</h2>
+    <div class="deliv">
+      <div><span class="chk" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Pesquisar e Limpar</b><span>Zero busca ao digitar</span></div></div>
+      <div><span class="chk" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>165 tabelas</b><span>Volta à página 1 e mantém filtro</span></div></div>
+      <div><span class="chk" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Card único</b><span>Filtro e tabela sem duplicidade</span></div></div>
+      <div><span class="chk" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Abas no celular</b><span>Seletor automático com ícone</span></div></div>
+      <div><span class="chk" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Notificações</b><span>Lidas/Não lidas e excluir na tela</span></div></div>
+      <div><span class="chk" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Telas de erro</b><span>404, 403, 401 e 500 redesenhadas</span></div></div>
+      <div><span class="chk" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Oportunidade &amp; Pedido</b><span>Card unificado e Voltar em 14 telas</span></div></div>
+      <div><span class="chk" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Confirmação padrão</b><span>35 formulários após validação</span></div></div>
+      <div><span class="chk" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Menu lateral</b><span>Animação suave e linha guia</span></div></div>
+      <div><span class="chk" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Mobile 390 px</b><span>Zero estouro e gavetas 100%</span></div></div>
+      <div><span class="chk" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Identidade por app</b><span>Título, favicon e logo dinâmicos</span></div></div>
+      <div><span class="chk" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Movimento reduzido</b><span>Respeito a prefers-reduced-motion</span></div></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="melhorias">
+<section class="band c" id="melhorias">
   <div class="wide">
-    <div class="c"><h2>Mais do que visual. Mais confiável.</h2><p class="lede">Além da padronização, a revisão eliminou gargalos antigos de comportamento em pontos-chave do sistema.</p></div>
-    <div class="groups">
-      <ul>
-        <li><b>Correios sem erro 500</b>Relação quebrada com módulo removido foi corrigida, estabilizando as 15 rotas de etiquetas e Correios.</li>
-        <li><b>Reajuste com filtros combinados</b>Os 9 campos passaram a somar entre si em vez de sobrescrever uns aos outros.</li>
-        <li><b>Paginação com filtros preservados</b>8 telas passaram a manter os filtros ativos ao avançar ou voltar páginas.</li>
-        <li><b>Contagem correta de páginas</b>6 telas ajustadas para enviar a numeração exata esperada pela API.</li>
-        <li><b>Saldo comodato completo</b>Os filtros de família e data agora chegam corretamente à consulta.</li>
-        <li><b>Busca independente em Leads</b>Limpar o campo de CNPJ não apaga mais o nome preenchido.</li>
-        <li><b>Sobreposição de camadas corrigida</b>Campo de período no estoque não cobre mais o cabeçalho da aplicação.</li>
-        <li><b>Textos revisados</b>Correções de ortografia e remoção de caixa alta solta em títulos e rótulos.</li>
-        <li><b>Validação antes da confirmação</b>O modal de confirmação de envio só abre depois que o formulário passa pela validação, evitando confirmar dados incompletos.</li>
-        <li><b>Notificações restritas ao dono</b>Excluir e marcar como lida foram restringidos ao destinatário da notificação, com ação de excluir também na tela de visualização.</li>
-        <li><b>Funil padrão por aplicação</b>Oportunidades sem funil ou com funil de outra aplicação passam a usar automaticamente o funil padrão da aplicação atual.</li>
-        <li><b>Respeito a movimento reduzido</b>Animações respeitam <code>prefers-reduced-motion</code>, transições deixaram de animar todas as propriedades e o fundo decorativo foi suavizado.</li>
-      </ul>
+    <h2>Mais confiável por baixo.</h2>
+    <div class="fixes">
+      <div><strong>15 rotas</strong><b>Correios sem 500</b><span>Etiquetas estabilizadas</span></div>
+      <div><strong>35 forms</strong><b>Validação antes</b><span>Só confirma após validar</span></div>
+      <div><strong>8 telas</strong><b>Filtro na paginação</b><span>Mantém ao avançar</span></div>
+      <div><strong>6 telas</strong><b>Página 1 real</b><span>Numeração exata na API</span></div>
+      <div><strong>9 campos</strong><b>Reajuste somado</b><span>Filtros combinam entre si</span></div>
+      <div><strong>Dono</strong><b>Notificações seguras</b><span>Restritas ao destinatário</span></div>
+      <div><strong>Funil</strong><b>Padrão por app</b><span>Sem ID fixo na oportunidade</span></div>
+      <div><strong>0 bugs</strong><b>Camadas &amp; textos</b><span>z-index e ortografia limpos</span></div>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="guia">
+<section class="band alt c" id="guia">
   <div class="wide">
-    <div class="c"><h2>Tela nova? Comece por aqui.</h2><p class="lede">Ajuste o tema antes de criar componente. Componente novo só com mais de um uso real.</p></div>
+    <h2>Tela nova? Guia rápido.</h2>
     <div class="guide">
-      <section><h3>Estrutura</h3><dl>
-        <div><dt>Título</dt><dd><code>&lt;TituloPagina subtitulo&gt;</code>. Exportar na mesma linha, à direita, com <code>flexShrink: 0</code>.</dd></div>
-        <div><dt>Card</dt><dd>Filtro e tabela no mesmo <code>Card</code>. Nada de card dentro de card.</dd></div>
-        <div><dt>Filtro</dt><dd>Accordion <code>className="filtros"</code> com <code>defaultExpanded={filtrosAbertos()}</code>. Grade <code>xs=12 sm=6</code>; <code>lg=3</code> com 4, 7 ou 8 campos e <code>lg=4</code> com 3, 5, 6 ou 9.</dd></div>
-        <div><dt>Botões</dt><dd>Criar à esquerda, abaixo do título. Pesquisar e Limpar fora da grade, embaixo dos campos.</dd></div>
-      </dl></section>
-      <section><h3>Comportamento</h3><dl>
-        <div><dt>Rascunho e aplicado</dt><dd>O fetch lê só o aplicado. Pesquisar copia o rascunho; Enter em campo de texto também.</dd></div>
-        <div><dt>Página 1</dt><dd><code>setPaginationModel(p =&gt; ({ ...p, page: 0 }))</code> no mesmo handler do Pesquisar e do Limpar.</dd></div>
-        <div><dt>Troca de página</dt><dd>O <code>useEffect</code> busca com o filtro aplicado; nada de fetch solto no <code>onPaginationModelChange</code>.</dd></div>
-        <div><dt>API</dt><dd>A página vai como <code>page + 1</code>, porque o DataGrid conta do zero.</dd></div>
-      </dl></section>
-      <section><h3>Visual</h3><dl>
-        <div><dt>Celular</dt><dd>Campos curtos em pares, botões meio a meio, abas em seletor automático e modais sempre flutuantes.</dd></div>
-        <div><dt>Cores</dt><dd><code>color-mix</code> com <code>theme.palette</code> e o fundo do card. Nunca hex fixo nem borda sem cor.</dd></div>
-        <div><dt>Camadas</dt><dd><code>zIndex</code> alto só no popup do calendário, nunca no campo.</dd></div>
-        <div><dt>Textos</dt><dd>Inicial maiúscula, sem caixa alta e sem emoji.</dd></div>
-      </dl></section>
+      <section><h3>Estrutura</h3><ul>
+        <li><b>Título:</b> <code>&lt;TituloPagina&gt;</code> + exportar à direita</li>
+        <li><b>Card:</b> filtro e tabela no mesmo <code>Card</code></li>
+        <li><b>Grade:</b> <code>xs=12 sm=6</code> · <code>lg=3</code> ou <code>lg=4</code></li>
+        <li><b>Criar:</b> à esquerda, abaixo do título</li>
+      </ul></section>
+      <section><h3>Comportamento</h3><ul>
+        <li><b>Busca:</b> fetch lê só o filtro aplicado</li>
+        <li><b>Página 1:</b> reset no Pesquisar e Limpar</li>
+        <li><b>API:</b> enviar <code>page + 1</code></li>
+        <li><b>Envio:</b> confirmar só após validar</li>
+      </ul></section>
+      <section><h3>Visual</h3><ul>
+        <li><b>Mobile:</b> campos em pares e seletor de abas</li>
+        <li><b>Cores:</b> <code>color-mix</code> da paleta do tema</li>
+        <li><b>Modais:</b> sempre flutuantes no celular</li>
+        <li><b>Movimento:</b> respeitar <code>reduced-motion</code></li>
+      </ul></section>
     </div>
   </div>
 </section>
@@ -489,16 +707,15 @@ footer div{max-width:980px;margin:auto}
 <section class="band c">
   <div class="in">
     <h2>Validado em tela real.</h2>
-    <p class="lede">Cada comparação desta página vem do próprio CRM rodando em ambiente real, com os mesmos dados antes e depois.</p>
     <div class="highlights">
-      <div><strong>1440 &amp; 390 px</strong><p>Mais de 45 telas validadas no desktop e no celular, com zero estouros horizontais e consistência nas duas experiências.</p></div>
-      <div><strong>589/589 páginas</strong><p>Build de produção e checagem TypeScript validados com zero erros, prontos para subir com segurança.</p></div>
-      <div><strong>Padrão vivo</strong><p>Regras claras de estrutura, comportamento e visual para que toda nova entrega já nasça com a cara do CRM Allcom.</p></div>
+      <div><strong>1440 &amp; 390 px</strong><p>+45 telas validadas no desktop e celular.</p></div>
+      <div><strong>589/589 páginas</strong><p>Build de produção e TypeScript zerados.</p></div>
+      <div><strong>Padrão vivo</strong><p>Toda nova entrega nasce com a cara Allcom.</p></div>
     </div>
   </div>
 </section>
 
-<footer><div>CRM Allcom · Padronização Visual do Front-End · Capturas reais a 1440 px e 390 px.</div></footer>
+<footer>CRM Allcom · Padronização Visual · Capturas reais a 1440 px e 390 px</footer>
 
 <script>
 {
@@ -516,19 +733,68 @@ footer div{max-width:980px;margin:auto}
     rotulo();
   });
 
-  const passo=(rail,dir)=>{const f=rail.querySelector('figure');rail.scrollBy({left:dir*((f?f.offsetWidth:600)+24),behavior:'smooth'})};
+  const passo=(rail,dir)=>{const f=rail.querySelector('figure');rail.scrollBy({left:dir*((f?f.offsetWidth:600)+22),behavior:'smooth'})};
   document.querySelectorAll('.setas button').forEach(b=>b.addEventListener('click',()=>passo(document.getElementById(b.dataset.rail),Number(b.dataset.dir))));
   document.querySelectorAll('.rail').forEach(r=>r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();passo(r,1)}if(e.key==='ArrowLeft'){e.preventDefault();passo(r,-1)}}));
-
 
   const pos=(c,v)=>{c.style.setProperty('--x',v+'%');c.dataset.x=v;const i=c.querySelector('input');if(i)i.value=v};
   document.querySelectorAll('.cmp').forEach(c=>{const i=c.querySelector('input');pos(c,i.value);i.addEventListener('input',()=>pos(c,i.value))});
   const modos=document.querySelectorAll('.modo button');
   modos.forEach(b=>b.addEventListener('click',()=>{modos.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));document.querySelectorAll('.cmp').forEach(c=>pos(c,b.dataset.m))}));
 
+  // Demo interativa: Modal de confirmação
+  const mStage=document.getElementById('m-stage');
+  const mTitle=document.getElementById('m-title');
+  const mSub=document.getElementById('m-sub');
+  const mDesc=document.getElementById('m-desc');
+  const mChk=document.getElementById('m-chk');
+  const mOk=document.getElementById('m-ok');
+  const mCancel=document.getElementById('m-cancel');
+  const mToast=document.getElementById('m-toast');
+  const tipos={
+    default:{acc:'#7e5395',title:'Confirmar envio',sub:'Abre somente após a validação dos campos',desc:'Revise os dados preenchidos antes de confirmar esta operação no CRM.',ok:'Confirmar'},
+    warning:{acc:'#d97706',title:'Atenção antes de salvar',sub:'Esta alteração impacta o fluxo da oportunidade',desc:'Os valores atualizados serão aplicados imediatamente ao registro.',ok:'Continuar'},
+    danger:{acc:'#dc2626',title:'Confirmar exclusão',sub:'Esta ação não pode ser desfeita',desc:'O registro selecionado será removido permanentemente da lista.',ok:'Excluir'}
+  };
+  let toastTimer=0;
+  const avisar=(txt)=>{mToast.textContent=txt;mToast.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>mToast.classList.remove('on'),1800)};
+  document.querySelectorAll('[data-modal]').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-modal]').forEach(o=>o.setAttribute('aria-pressed',String(o===btn)));
+    const t=tipos[btn.dataset.modal];
+    mStage.style.setProperty('--m-acc',t.acc);
+    mTitle.textContent=t.title;
+    mSub.textContent=t.sub;
+    mDesc.textContent=t.desc;
+    mOk.textContent=t.ok;
+    mChk.checked=false;
+    mOk.disabled=true;
+  }));
+  mChk.addEventListener('change',()=>{mOk.disabled=!mChk.checked});
+  mCancel.addEventListener('click',()=>{mChk.checked=false;mOk.disabled=true;avisar('Cancelado')});
+  mOk.addEventListener('click',()=>{mChk.checked=false;mOk.disabled=true;avisar('Confirmado com sucesso!')});
+
+  // Demo interativa: Menu lateral animado
+  const sbNav=document.getElementById('sb-nav');
+  document.querySelectorAll('[data-sb]').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-sb]').forEach(o=>o.setAttribute('aria-pressed',String(o===btn)));
+    sbNav.classList.toggle('mini',btn.dataset.sb==='mini');
+  }));
+  sbNav.querySelectorAll('.sb-item[data-grp]').forEach(btn=>btn.addEventListener('click',()=>{
+    if(sbNav.classList.contains('mini')){
+      sbNav.classList.remove('mini');
+      document.querySelectorAll('[data-sb]').forEach(o=>o.setAttribute('aria-pressed',String(o.dataset.sb==='open')));
+    }
+    const sub=document.getElementById(btn.dataset.grp);
+    const abriu=!sub.classList.contains('open');
+    sub.classList.toggle('open',abriu);
+    btn.setAttribute('aria-expanded',String(abriu));
+    btn.classList.toggle('act',abriu);
+  }));
+
+  // Timeline carregamento
   const max=7;
   const linhas={
-    antes:[[0,2.7,'#353240','#f2f2f5','Rodinha'],[2.7,3.34,'#5e7aba','#fff','Esqueleto'],[3.34,5.61,'#7e5395','#fff','Tela carrega de novo'],[5.61,5.97,'#a5a3b0','#0b0a0f','']],
+    antes:[[0,2.7,'#353240','#f2f2f5','Rodinha'],[2.7,3.34,'#5e7aba','#fff','Esqueleto'],[3.34,5.61,'#7e5395','#fff','Recarrega'],[5.61,5.97,'#a5a3b0','#0b0a0f','']],
     depois:[[0,3.95,'#353240','#f2f2f5','Rodinha'],[3.95,6.82,'linear-gradient(90deg,#5e7aba,#7e5395)','#fff','Tela pronta']]
   };
   for(const id in linhas){
@@ -538,110 +804,70 @@ footer div{max-width:980px;margin:auto}
       s.className='seg';
       s.style.cssText=`left:${a/max*100}%;width:${(b-a)/max*100}%;background:${fundo};color:${cor};animation-delay:${i*.25}s`;
       s.textContent=txt;
-      s.title=`${txt||'Linhas da tabela'}: ${a.toFixed(1).replace('.',',')} a ${b.toFixed(1).replace('.',',')} s`;
       el.appendChild(s);
     });
   }
-  // Formação progressiva fluida ligada ao scroll + mola orgânica controlada (frame-rate independent, sem animar #entregas)
+
+  // Formação progressiva ligada ao scroll (respeita prefers-reduced-motion)
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const sel='.band:not(:first-of-type):not(#entregas) h2,.band:not(:first-of-type):not(#entregas) .lede,.browser,.phone,.bento>div,.rules>div,.groups li,.highlights>div,.guide section,.ba figure,.figs>div';
+    const sel='.band:not(:first-of-type):not(#entregas) h2,.band:not(:first-of-type):not(#entregas) .lede,.browser,.phone,.pills>div,.demo-box,.rules>div,.fixes>div,.highlights>div,.guide section,.ba figure,.figs>div';
     const alvos=[...document.querySelectorAll(sel)].map(el=>{
       el.classList.add('jelly');
       const irmaos=el.parentElement?[...el.parentElement.children]:[el];
       const idx=Math.max(0,irmaos.indexOf(el));
       const noHero=!!el.closest('section.band:first-of-type');
-      const inicial=noHero?1:0;
-      return {el,stagger:Math.min(idx*0.035,0.16),cur:inicial,noHero};
+      return {el,stagger:Math.min(idx*0.035,0.16),cur:noHero?1:0,noHero};
     });
-
-    let ultimoY=window.scrollY, pos=0, vel=0, rodando=false, ultimoT=0;
-
+    let ultimoY=window.scrollY,posY=0,vel=0,rodando=false,ultimoT=0;
     const calcularAlvo=(item,vh)=>{
-      if(item.noHero) return 1;
-      if(window.scrollY + vh >= document.documentElement.scrollHeight - 60) return 1;
+      if(item.noHero)return 1;
+      if(window.scrollY+vh>=document.documentElement.scrollHeight-60)return 1;
       const r=item.el.getBoundingClientRect();
-      const inicio=vh*(1.02 - item.stagger);
-      const fim=vh*(0.42 - item.stagger);
-      const bruto=(inicio - r.top)/(inicio - fim);
-      return Math.max(0,Math.min(1,bruto));
+      const inicio=vh*(1.02-item.stagger),fim=vh*(0.42-item.stagger);
+      return Math.max(0,Math.min(1,(inicio-r.top)/(inicio-fim)));
     };
-
     const tick=(agoraT)=>{
       const dt=ultimoT?Math.min(0.033,Math.max(0.004,(agoraT-ultimoT)/1000)):0.016;
       ultimoT=agoraT;
       const vh=window.innerHeight;
-
-      // Mola orgânica suave e independente de 60/120Hz (nunca estoura em rolagem rápida)
-      vel+=(-pos*18 - vel*6.5)*dt;
-      pos+=vel*dt;
-
-      const skew=Math.max(-0.9,Math.min(0.9,pos*0.45));
-      const stretch=1+Math.min(0.012,Math.abs(pos)*0.005);
-      const shift=Math.max(-7,Math.min(7,pos*3.2));
-      const ativo=Math.abs(pos)>0.004||Math.abs(vel)>0.004;
+      vel+=(-posY*18-vel*6.5)*dt;
+      posY+=vel*dt;
+      const skew=Math.max(-0.9,Math.min(0.9,posY*0.45));
+      const stretch=1+Math.min(0.012,Math.abs(posY)*0.005);
+      const shift=Math.max(-7,Math.min(7,posY*3.2));
+      const ativo=Math.abs(posY)>0.004||Math.abs(vel)>0.004;
       const k=1-Math.exp(-5.2*dt);
-
       let precisaContinuar=ativo;
-
       for(let i=0;i<alvos.length;i++){
         const item=alvos[i];
         const target=calcularAlvo(item,vh);
         const diff=target-item.cur;
-        if(Math.abs(diff)>0.0015){
-          item.cur+=diff*k;
-          precisaContinuar=true;
-        }else{
-          item.cur=target;
-        }
-
-        const p=item.cur;
-        const ease=1-Math.pow(1-p,3);
-        const fy=(1-ease)*36;
-        const fx=0.95+ease*0.05;
-        const fs=0.93+ease*0.07;
-        const fr=(1-ease)*3.2;
-        const fo=0.15+ease*0.85;
-
+        if(Math.abs(diff)>0.0015){item.cur+=diff*k;precisaContinuar=true}else{item.cur=target}
+        const ease=1-Math.pow(1-item.cur,3);
         const st=item.el.style;
-        st.setProperty('--fo',fo.toFixed(3));
-        st.setProperty('--fy',fy.toFixed(2)+'px');
-        st.setProperty('--fx',fx.toFixed(4));
-        st.setProperty('--fs',fs.toFixed(4));
-        st.setProperty('--fr',fr.toFixed(2)+'deg');
-
+        st.setProperty('--fo',(0.15+ease*0.85).toFixed(3));
+        st.setProperty('--fy',((1-ease)*36).toFixed(2)+'px');
+        st.setProperty('--fx',(0.95+ease*0.05).toFixed(4));
+        st.setProperty('--fs',(0.93+ease*0.07).toFixed(4));
+        st.setProperty('--fr',((1-ease)*3.2).toFixed(2)+'deg');
         const r=item.el.getBoundingClientRect();
         if(r.bottom>=-120&&r.top<=vh+120&&ativo){
           st.setProperty('--jk',skew.toFixed(3)+'deg');
           st.setProperty('--js',stretch.toFixed(4));
           st.setProperty('--jy',shift.toFixed(2)+'px');
         }else{
-          st.removeProperty('--jk');
-          st.removeProperty('--js');
-          st.removeProperty('--jy');
+          st.removeProperty('--jk');st.removeProperty('--js');st.removeProperty('--jy');
         }
       }
-
-      if(precisaContinuar){
-        requestAnimationFrame(tick);
-      }else{
-        rodando=false;
-        ultimoT=0;
-      }
+      if(precisaContinuar)requestAnimationFrame(tick);else{rodando=false;ultimoT=0}
     };
-
-    const acordar=()=>{
-      if(!rodando){rodando=true;ultimoT=0;requestAnimationFrame(tick)}
-    };
-
+    const acordar=()=>{if(!rodando){rodando=true;ultimoT=0;requestAnimationFrame(tick)}};
     acordar();
-
     window.addEventListener('scroll',()=>{
       const agora=window.scrollY;
-      const delta=agora-ultimoY;
-      ultimoY=agora;
-      // Saturação suave (tanh): vivo na rolagem normal, controlado na rolagem rápida
-      vel+=Math.tanh(delta/45)*2.2;
+      vel+=Math.tanh((agora-ultimoY)/45)*2.2;
       vel=Math.max(-6,Math.min(6,vel));
+      ultimoY=agora;
       acordar();
     },{passive:true});
     window.addEventListener('resize',acordar,{passive:true});
