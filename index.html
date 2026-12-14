@@ -207,9 +207,9 @@ footer div{max-width:980px;margin:auto}
     <h2>Menos código. Mais padrão.</h2>
     <p class="lede">Uma revisão completa da experiência do produto — mais leve, mais coerente e pronta para crescer, incluindo a correção do erro 500 nas rotas dos Correios.</p>
     <div class="figs">
-      <div><strong>841</strong><span>arquivos no PR</span></div>
-      <div><strong>-17.897</strong><span>linhas removidas</span></div>
-      <div><strong>+15.528</strong><span>linhas adicionadas</span></div>
+      <div><strong>842</strong><span>arquivos no PR</span></div>
+      <div><strong>-17.094</strong><span>linhas removidas</span></div>
+      <div><strong>+15.640</strong><span>linhas adicionadas</span></div>
       <div><strong>165</strong><span>tabelas revisadas</span></div>
       <div><strong>0</strong><span>filtros que buscam ao digitar</span></div>
     </div>
@@ -421,12 +421,13 @@ footer div{max-width:980px;margin:auto}
           <tr><td>Card único</td><td>E-mails, gateways, relatórios personalizados, atualizar plano e transferências em um só card, sem duplicidade visual.</td><td>Entregue</td></tr>
           <tr><td>Criar e exportar</td><td>Botões de criar à esquerda abaixo do título; Excel e PDF na linha do título, à direita.</td><td>Entregue</td></tr>
           <tr><td>Abas no celular</td><td>Toda barra de abas (MUI e customizadas) se transforma automaticamente em um seletor com ícone, contadores e fundo destacado no celular, mantendo as abas no desktop.</td><td>Entregue</td></tr>
-          <tr><td>Central de notificações</td><td>Nova experiência com abas Não lidas e Lidas, botão Visualizar todas, dropdown redesenhado, cards no celular e card unificado na web.</td><td>Entregue</td></tr>
+          <tr><td>Central de notificações</td><td>Nova experiência com abas Não lidas e Lidas, botão Visualizar todas, opção de Excluir direto na visualização, dropdown redesenhado, cards no celular e card unificado na web.</td><td>Entregue</td></tr>
           <tr><td>Telas de erro e acesso</td><td>Páginas 404, 403, 401 e 500 redesenhadas no padrão do tema, sem ilustrações antigas, e bloqueio de permissão integrado ao layout.</td><td>Entregue</td></tr>
           <tr><td>Detalhe de Oportunidade</td><td>Card unificado (cabeçalho + etapas do funil com stepper sem scrollbar no desktop e seletor com progresso no celular), botão Voltar, envio/compartilhamento real de pedidos, títulos dentro do card e gavetas 100% no mobile.</td><td>Entregue</td></tr>
           <tr><td>Pedidos, Leads e Itens</td><td>Detalhe de pedido e gestão de itens padronizados (cabeçalho limpo, indicadores em linha única, abas no padrão sublinhado, card horizontal de Lead, modal de detalhes em 2 colunas) e botão Voltar em todas as 14 telas de detalhe/criação.</td><td>Entregue</td></tr>
-          <tr><td>Confirmação de formulários</td><td>Modal de confirmação padrão global com switch obrigatório ("Confirmo que os dados estão corretos.") aplicado automaticamente em todos os formulários do CRM, substituindo os switches antigos espalhados e adaptado aos modos claro e escuro.</td><td>Entregue</td></tr>
-          <tr><td>Menu lateral e submenus</td><td>No modo livre, o menu recolhe mantendo os ícones sempre visíveis no topo (sem deslizar nem ficar vazio) e os submenus ganharam recuo à esquerda com linha guia vertical para clara separação hierárquica.</td><td>Entregue</td></tr>
+          <tr><td>Confirmação de formulários</td><td>Modal de confirmação padrão com switch obrigatório ("Confirmo que os dados estão corretos.") integrado em 35 formulários: abre somente após a validação dos campos, substituindo os switches antigos espalhados e adaptado aos modos claro e escuro.</td><td>Entregue</td></tr>
+          <tr><td>Menu lateral e submenus</td><td>Animação suave de altura e opacidade ao expandir e recolher grupos, recuo à esquerda com linha guia vertical nos submenus e, no modo livre, ícones sempre visíveis no topo ao recolher.</td><td>Entregue</td></tr>
+          <tr><td>Movimento e acessibilidade</td><td>Respeito automático a <code>prefers-reduced-motion</code>, transições limitadas a propriedades específicas e fundo decorativo suavizado.</td><td>Entregue</td></tr>
           <tr><td>Experiência mobile</td><td>Varredura completa em 390 px em todo o CRM: 100% das gavetas ocupando largura total no celular, zero estouro horizontal, modais sempre flutuantes, botões flutuantes ocultos no carregamento e recuados atrás de modais.</td><td>Entregue</td></tr>
           <tr><td>Identidade por app</td><td>Título da aba, favicon e logo lateral atualizam imediatamente ao trocar de aplicativo no CRM.</td><td>Entregue</td></tr>
           <tr><td>Configurações</td><td>Cards da mesma altura, em pares por assunto, pausar e excluir com cores próprias e linha que não quebra no celular.</td><td>Entregue</td></tr>
@@ -450,6 +451,10 @@ footer div{max-width:980px;margin:auto}
         <li><b>Busca independente em Leads</b>Limpar o campo de CNPJ não apaga mais o nome preenchido.</li>
         <li><b>Sobreposição de camadas corrigida</b>Campo de período no estoque não cobre mais o cabeçalho da aplicação.</li>
         <li><b>Textos revisados</b>Correções de ortografia e remoção de caixa alta solta em títulos e rótulos.</li>
+        <li><b>Validação antes da confirmação</b>O modal de confirmação de envio só abre depois que o formulário passa pela validação, evitando confirmar dados incompletos.</li>
+        <li><b>Notificações restritas ao dono</b>Excluir e marcar como lida foram restringidos ao destinatário da notificação, com ação de excluir também na tela de visualização.</li>
+        <li><b>Funil padrão por aplicação</b>Oportunidades sem funil ou com funil de outra aplicação passam a usar automaticamente o funil padrão da aplicação atual.</li>
+        <li><b>Respeito a movimento reduzido</b>Animações respeitam <code>prefers-reduced-motion</code>, transições deixaram de animar todas as propriedades e o fundo decorativo foi suavizado.</li>
       </ul>
     </div>
   </div>
