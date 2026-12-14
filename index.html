@@ -287,10 +287,27 @@ footer{padding:24px max(22px,5vw) 36px;font-size:13px;color:var(--mute);backgrou
   .modo{margin-right:auto}
 }
 
+/* Motion extra */
+@keyframes sobe{from{opacity:0;translate:0 22px;filter:blur(6px)}}
+.hero h1,.hero .lede,.hero .dica,.hero .phones>div{animation:sobe .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .lede{animation-delay:.12s}.hero .dica{animation-delay:.24s}
+.hero .phones>div{animation-duration:1.1s;animation-delay:.34s}.hero .phones>div:nth-child(2){animation-delay:.44s}.hero .phones>div:nth-child(3){animation-delay:.54s}
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--brand);transform-origin:left;transform:scaleX(0)}
+@supports(animation-timeline:scroll()){.nav::after{animation:progresso linear both;animation-timeline:scroll(root)}}
+@keyframes progresso{to{transform:scaleX(1)}}
+.pills>div,.rules>div,.fixes>div,.highlights>div,.deliv>div,.guide section,.feats>div{transition:translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.pills>div:hover,.rules>div:hover,.fixes>div:hover,.highlights>div:hover,.deliv>div:hover,.guide section:hover,.feats>div:hover{translate:0 -4px;box-shadow:0 16px 32px -20px color-mix(in srgb,var(--acc) 55%,transparent);border-color:color-mix(in srgb,var(--acc) 35%,var(--rule))}}
+.mo .flow:not(.on) .seg{animation-play-state:paused}
+.deliv .chk{transition:scale .5s cubic-bezier(.3,1.6,.5,1) calc(var(--i,0) * 60ms),opacity .3s calc(var(--i,0) * 60ms)}
+.deliv .chk path{stroke-dasharray:24;transition:stroke-dashoffset .45s ease calc(var(--i,0) * 60ms + .2s)}
+.mo .deliv:not(.on) .chk{scale:.4;opacity:0}
+.mo .deliv:not(.on) .chk path{stroke-dashoffset:24}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
 /* Scroll Motion */
 .jelly{transform:perspective(1200px) translate3d(0,calc(var(--fy,0px) + var(--jy,0px)),0) rotateX(var(--fr,0deg)) skewY(var(--jk,0deg)) scale(var(--fx,1),calc(var(--fs,1) * var(--js,1)));opacity:var(--fo,1);transform-origin:center center;will-change:transform,opacity}
 .lift .jelly{transform:perspective(1200px) translate3d(0,calc(var(--fy,0px) + var(--jy,0px)),0) rotateX(var(--fr,0deg)) skewY(var(--jk,0deg)) scale(var(--fx,1),calc(var(--fs,1) * var(--js,1)))}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seg{animation:none}.jelly{transform:none!important;opacity:1!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seg,.hero h1,.hero .lede,.hero .dica,.hero .phones>div{animation:none}.jelly{transform:none!important;opacity:1!important}}
 </style>
 </head>
 <body>
@@ -720,6 +737,7 @@ footer{padding:24px max(22px,5vw) 36px;font-size:13px;color:var(--mute);backgrou
 <script>
 {
   const raiz=document.documentElement;
+  const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const botao=document.getElementById('tema');
   let salvo=null;
   try{salvo=localStorage.getItem('auditoria-tema')}catch(e){}
@@ -727,10 +745,17 @@ footer{padding:24px max(22px,5vw) 36px;font-size:13px;color:var(--mute);backgrou
   const atual=()=>raiz.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
   const rotulo=()=>botao.setAttribute('aria-label',atual()==='dark'?'Mudar para o tema claro':'Mudar para o tema escuro');
   rotulo();
-  botao.addEventListener('click',()=>{
+  const trocarTema=()=>{
     raiz.dataset.theme=atual()==='dark'?'light':'dark';
     try{localStorage.setItem('auditoria-tema',raiz.dataset.theme)}catch(e){}
     rotulo();
+  };
+  // Troca de tema revelada em círculo a partir do botão
+  botao.addEventListener('click',()=>{
+    if(calmo||!document.startViewTransition){trocarTema();return}
+    const b=botao.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
+    const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(trocarTema).ready.then(()=>raiz.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:600,easing:'cubic-bezier(.2,.7,.2,1)',pseudoElement:'::view-transition-new(root)'}));
   });
 
   const passo=(rail,dir)=>{const f=rail.querySelector('figure');rail.scrollBy({left:dir*((f?f.offsetWidth:600)+22),behavior:'smooth'})};
@@ -740,7 +765,7 @@ footer{padding:24px max(22px,5vw) 36px;font-size:13px;color:var(--mute);backgrou
   const pos=(c,v)=>{c.style.setProperty('--x',v+'%');c.dataset.x=v;const i=c.querySelector('input');if(i)i.value=v};
   document.querySelectorAll('.cmp').forEach(c=>{const i=c.querySelector('input');pos(c,i.value);i.addEventListener('input',()=>pos(c,i.value))});
   const modos=document.querySelectorAll('.modo button');
-  modos.forEach(b=>b.addEventListener('click',()=>{modos.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));document.querySelectorAll('.cmp').forEach(c=>pos(c,b.dataset.m))}));
+  modos.forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.cmp').forEach(c=>c.dataset.tocado=1);modos.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));document.querySelectorAll('.cmp').forEach(c=>pos(c,b.dataset.m))}));
 
   // Demo interativa: Modal de confirmação
   const mStage=document.getElementById('m-stage');
@@ -808,8 +833,38 @@ footer{padding:24px max(22px,5vw) 36px;font-size:13px;color:var(--mute);backgrou
     });
   }
 
+  if(!calmo){
+    // Dica no hero: a barra do comparador balança uma vez até o usuário tocar
+    document.querySelectorAll('.hero .cmp').forEach((c,n)=>{
+      ['pointerdown','keydown'].forEach(ev=>c.addEventListener(ev,()=>c.dataset.tocado=1));
+      setTimeout(()=>{
+        const t0=performance.now();
+        const f=t=>{if(c.dataset.tocado)return;const p=Math.min(1,(t-t0)/1800);pos(c,50-Math.sin(p*Math.PI*2)*16*(1-p*.3));if(p<1)requestAnimationFrame(f);else pos(c,50)};
+        if(!c.dataset.tocado)requestAnimationFrame(f);
+      },1300+n*180);
+    });
+
+    // Números contam ao aparecer; linha do tempo e checks só animam quando visíveis
+    raiz.classList.add('mo');
+    document.querySelectorAll('.deliv>div').forEach((d,i)=>d.style.setProperty('--i',i));
+    const contar=el=>{
+      const txt=el.textContent.trim(),sinal=/^[+-]/.test(txt)?txt[0]:'',fim=Number(txt.replace(/\D/g,''));
+      if(!fim)return;
+      const t0=performance.now();
+      const f=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent=sinal+Math.round(fim*(1-Math.pow(1-p,3))).toLocaleString('pt-BR');if(p<1)requestAnimationFrame(f);else el.textContent=txt};
+      requestAnimationFrame(f);
+    };
+    const io=new IntersectionObserver(es=>es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      e.target.classList.add('on');
+      if(e.target.matches('.figs'))e.target.querySelectorAll('strong').forEach(contar);
+      io.unobserve(e.target);
+    }),{threshold:.3});
+    document.querySelectorAll('.figs,.flow,.deliv').forEach(el=>io.observe(el));
+  }
+
   // Formação progressiva ligada ao scroll (respeita prefers-reduced-motion)
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(!calmo){
     const sel='.band:not(:first-of-type):not(#entregas) h2,.band:not(:first-of-type):not(#entregas) .lede,.browser,.phone,.pills>div,.demo-box,.rules>div,.fixes>div,.highlights>div,.guide section,.ba figure,.figs>div';
     const alvos=[...document.querySelectorAll(sel)].map(el=>{
       el.classList.add('jelly');
