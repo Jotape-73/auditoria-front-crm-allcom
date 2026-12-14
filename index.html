@@ -304,6 +304,26 @@ footer{padding:24px max(22px,5vw) 36px;font-size:13px;color:var(--mute);backgrou
 .mo .deliv:not(.on) .chk path{stroke-dashoffset:24}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
+/* Lightbox Tela Cheia */
+.browser,.phone{position:relative}
+.fs-btn{position:absolute;right:12px;bottom:12px;z-index:4;width:36px;height:36px;border-radius:10px;border:1px solid rgb(255 255 255 / .22);background:rgb(20 18 28 / .72);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:.82;transition:opacity .2s,transform .2s,background .2s}
+.fs-btn:hover{opacity:1;transform:scale(1.06);background:var(--purple)}
+.phone .fs-btn{right:10px;bottom:10px;width:32px;height:32px;border-radius:9px}
+.lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:clamp(14px,3vw,32px);background:rgb(10 9 15 / .84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .22s ease}
+.lb.open{opacity:1}
+.lb[hidden]{display:none}
+.lb-box{width:min(94vw,1380px);max-height:92vh;display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:14px;box-shadow:0 32px 80px rgb(0 0 0 / .55);transform:scale(.96);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.lb.open .lb-box{transform:scale(1)}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px}
+.lb-cap{font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-close{width:36px;height:36px;flex:none;border-radius:10px;border:1px solid var(--rule);background:var(--alt);color:var(--ink);font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.lb-close:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+.lb-stage{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#0c0b10}
+.lb-stage>img{max-width:100%;max-height:calc(92vh - 90px);width:auto;height:auto;object-fit:contain;display:block}
+.lb-stage .cmp{max-width:100%;max-height:calc(92vh - 90px);display:inline-block}
+.lb-stage .cmp img{max-height:calc(92vh - 90px);width:auto;max-width:100%;object-fit:contain}
+.lb-stage .cmp img.a{width:100%;height:100%;object-fit:cover}
+
 /* Scroll Motion */
 .jelly{transform:perspective(1200px) translate3d(0,calc(var(--fy,0px) + var(--jy,0px)),0) rotateX(var(--fr,0deg)) skewY(var(--jk,0deg)) scale(var(--fx,1),calc(var(--fs,1) * var(--js,1)));opacity:var(--fo,1);transform-origin:center center;will-change:transform,opacity}
 .lift .jelly{transform:perspective(1200px) translate3d(0,calc(var(--fy,0px) + var(--jy,0px)),0) rotateX(var(--fr,0deg)) skewY(var(--jk,0deg)) scale(var(--fx,1),calc(var(--fs,1) * var(--js,1)))}
@@ -767,6 +787,16 @@ footer{padding:24px max(22px,5vw) 36px;font-size:13px;color:var(--mute);backgrou
 
 <footer>CRM Allcom · Padronização Visual · Capturas reais a 1440 px e 390 px</footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visualizar imagem em tela cheia" hidden>
+  <div class="lb-box">
+    <div class="lb-bar">
+      <span class="lb-cap" id="lb-cap"></span>
+      <button type="button" class="lb-close" id="lb-close" aria-label="Fechar">×</button>
+    </div>
+    <div class="lb-stage" id="lb-stage"></div>
+  </div>
+</div>
+
 <script>
 {
   const raiz=document.documentElement;
@@ -807,6 +837,58 @@ footer{padding:24px max(22px,5vw) 36px;font-size:13px;color:var(--mute);backgrou
   document.querySelectorAll('.cmp').forEach(c=>{const i=c.querySelector('input');pos(c,i.value);i.addEventListener('input',()=>pos(c,i.value))});
   const modos=document.querySelectorAll('.modo button');
   modos.forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.cmp').forEach(c=>c.dataset.tocado=1);modos.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));document.querySelectorAll('.cmp').forEach(c=>pos(c,b.dataset.m))}));
+
+  // Lightbox tela cheia em toda imagem (.browser e .phone)
+  const lb=document.getElementById('lb');
+  const lbStage=document.getElementById('lb-stage');
+  const lbCap=document.getElementById('lb-cap');
+  const lbClose=document.getElementById('lb-close');
+  let focoAntes=null;
+  const fecharLb=()=>{
+    lb.classList.remove('open');
+    document.body.style.overflow='';
+    setTimeout(()=>{lb.hidden=true;lbStage.innerHTML='';if(focoAntes)focoAntes.focus()},calmo?0:200);
+  };
+  const abrirLb=(frame)=>{
+    focoAntes=document.activeElement;
+    lbStage.innerHTML='';
+    const fig=frame.closest('figure');
+    const capEl=fig?fig.querySelector('figcaption'):frame.parentElement?.querySelector('.cap');
+    const imgBase=frame.querySelector('img');
+    lbCap.textContent=(capEl?.textContent||imgBase?.alt||'Visualização em tela cheia').trim();
+    const cmp=frame.querySelector('.cmp');
+    if(cmp){
+      const clone=cmp.cloneNode(true);
+      const inp=clone.querySelector('input');
+      const v=cmp.querySelector('input')?.value||'50';
+      pos(clone,v);
+      if(inp)inp.addEventListener('input',()=>pos(clone,inp.value));
+      lbStage.appendChild(clone);
+    }else if(imgBase){
+      const img=document.createElement('img');
+      img.src=imgBase.currentSrc||imgBase.src;
+      img.alt=imgBase.alt||'';
+      lbStage.appendChild(img);
+    }
+    lb.hidden=false;
+    document.body.style.overflow='hidden';
+    requestAnimationFrame(()=>lb.classList.add('open'));
+    lbClose.focus();
+  };
+  const svgExpand='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>';
+  document.querySelectorAll('.browser,.phone').forEach(frame=>{
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='fs-btn';
+    btn.setAttribute('aria-label','Ver em tela cheia');
+    btn.title='Ver em tela cheia';
+    btn.innerHTML=svgExpand;
+    btn.addEventListener('click',e=>{e.stopPropagation();abrirLb(frame)});
+    frame.appendChild(btn);
+  });
+  lbClose.addEventListener('click',fecharLb);
+  lb.addEventListener('click',e=>{if(e.target===lb)fecharLb()});
+  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)fecharLb()});
 
   // Demo interativa: Modal de confirmação
   const mStage=document.getElementById('m-stage');
